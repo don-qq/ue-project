@@ -14,13 +14,7 @@ public:
 	AScoreBoard();
 
 	UFUNCTION(BlueprintCallable, Category = "Score")
-		void AddScore(int32 Points);
-
-	UFUNCTION(BlueprintCallable, Category = "Score")
-		void ResetScore();
-
-	UFUNCTION(BlueprintCallable, Category = "Score")
-		int32 GetCurrentScore() const { return CurrentScore; }
+		void UpdateDisplay();
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 		UTextRenderComponent* ScoreText;
@@ -28,11 +22,6 @@ public:
 protected:
 	virtual void BeginPlay() override;
 
-	UFUNCTION()
-		void UpdateDisplay();
-
 	UPROPERTY(EditAnywhere, Category = "Display")
 		FString Prefix;
-
-	int32 CurrentScore;
 };

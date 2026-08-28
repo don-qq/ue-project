@@ -1,10 +1,10 @@
 #include "ClickButton.h"
-#include "ScoreBoard.h"
+#include "Kismet/GameplayStatics.h"
+#include "test1GameModeBase.h"
 
 AClickButton::AClickButton()
 {
 	PrimaryActorTick.bCanEverTick = false;
-	ScorePreClick = 1;
 
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	
@@ -28,7 +28,8 @@ void AClickButton::BeginPlay()
 
 void AClickButton::OnButtonClicked()
 {
-	ScoreBoardRef->AddScore(ScorePreClick);
+	auto myGameMode = Cast<Atest1GameModeBase>(UGameplayStatics::GetGameMode(GetWorld()));
+	myGameMode->AddScore();
 
 	SetActorScale3D(FVector(0.8f, 0.8f, 0.8f));
 
@@ -42,5 +43,6 @@ void AClickButton::OnButtonClicked()
 
 void AClickButton::OnResetScore()
 {
-	ScoreBoardRef->ResetScore();
+	auto myGameMode = Cast<Atest1GameModeBase>(UGameplayStatics::GetGameMode(GetWorld()));
+	if(myGameMode) myGameMode->ResetScore();
 }

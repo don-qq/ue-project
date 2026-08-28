@@ -19,14 +19,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Button")
 		void OnResetScore();
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Button")
-		int32 ScorePreClick;
-
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Components")
 		UStaticMeshComponent* ButtonMesh;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Score")
-		class AScoreBoard* ScoreBoardRef;
 
 protected:
 	virtual void BeginPlay() override;

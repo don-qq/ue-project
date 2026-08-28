@@ -25,5 +25,11 @@ public:
 protected:
 	virtual void BeginPlay() override;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
+		int mButtonHealth;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Button")
+		bool mCanClick;
+
 	FTimerHandle mClickTimer;
 };

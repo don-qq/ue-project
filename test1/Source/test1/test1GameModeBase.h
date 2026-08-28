@@ -18,8 +18,14 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Score")
 		void ResetScore();
 
+	UFUNCTION(BlueprintCallable, Category = "Button")
+		void SpawnNewButton();
+
 	UFUNCTION(BlueprintCallable, Category = "Score")
 		int32 GetScore() const { return mCurrentScore; }
+
+protected:
+	virtual void BeginPlay() override;
 
 private:
 	int32 mCurrentScore;

@@ -12,12 +12,6 @@ AScoreBoard::AScoreBoard()
 	UStaticMeshComponent* BoardMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BoardMesh"));
 	BoardMesh->SetupAttachment(RootComponent);
 
-	static ConstructorHelpers::FObjectFinder<UStaticMesh> PlaneMesh(TEXT("Engine/BasicShapes/Plane"));
-	if (PlaneMesh.Succeeded())
-	{
-		BoardMesh->SetStaticMesh(PlaneMesh.Object);
-	}
-
 	ScoreText = CreateDefaultSubobject<UTextRenderComponent>(TEXT("ScoreText"));
 	ScoreText->SetupAttachment(RootComponent);
 	ScoreText->SetRelativeLocation(FVector(0, 0, 10));

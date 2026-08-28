@@ -3,6 +3,8 @@
 #include "test1GameModeBase.h"
 
 AClickButton::AClickButton()
+	: mButtonHealth(2)
+	, mCanClick(true)
 {
 	PrimaryActorTick.bCanEverTick = false;
 
@@ -17,8 +19,16 @@ AClickButton::AClickButton()
 		ButtonMesh->SetStaticMesh(CubeMesh.Object);
 	}
 
+	static ConstructorHelpers::FObjectFinder<UMaterial> WhiteMat(TEXT("/Engine/BasicShapes/BasicShapeMaterial"));
+	if (WhiteMat.Succeeded())
+	{
+		ButtonMesh->SetMaterial(0, WhiteMat.Object);
+	}
+
 	ButtonMesh->SetCollisionProfileName(FName("BlockAllDynamic"));
 	ButtonMesh->SetGenerateOverlapEvents(true);
+
+	ButtonMesh->SetRelativeScale3D(FVector(1.1f, 1.1f, 1.1f));
 }
 
 void AClickButton::BeginPlay()
@@ -28,8 +38,16 @@ void AClickButton::BeginPlay()
 
 void AClickButton::OnButtonClicked()
 {
-	auto myGameMode = Cast<Atest1GameModeBase>(UGameplayStatics::GetGameMode(GetWorld()));
-	myGameMode->AddScore();
+	if (mCanClick == false) return;
+
+	mButtonHealth -= 1;
+	if (mButtonHealth <= 0)
+	{
+		auto myGameMode = Cast<Atest1GameModeBase>(UGameplayStatics::GetGameMode(GetWorld()));
+		myGameMode->AddScore();
+		
+		Destroy();
+	}
 
 	SetActorScale3D(FVector(0.8f, 0.8f, 0.8f));
 

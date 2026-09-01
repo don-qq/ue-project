@@ -8,6 +8,16 @@ void Atest1GameModeBase::BeginPlay()
 {
 	Super::BeginPlay();
 
+	if (BulletPoolClass)
+	{
+		FActorSpawnParameters Params;
+		Params.SpawnCollisionHandlingOverride = 
+			ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+		mBulletPool = GetWorld()->SpawnActor<AActor>(BulletPoolClass,
+			FVector::ZeroVector, FRotator::ZeroRotator, Params);
+	}
+
 	OnDisplayScore(mCurrentScore);
 	OnSpawnButton(GetRandomButtonTransform());
 }

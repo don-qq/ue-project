@@ -1,5 +1,6 @@
 #include "BulletProjectile.h"
 #include "ClickButton.h"
+#include "test1GameModeBase.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/Character.h"
 
@@ -38,14 +39,11 @@ ABulletProjectile::ABulletProjectile()
 	// Projectile movement
 	ProjectileMovement = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileComp"));
 	ProjectileMovement->UpdatedComponent = RootComponent;
-	ProjectileMovement->InitialSpeed = 8000.0f;
-	ProjectileMovement->MaxSpeed = 8000.0f;
+	ProjectileMovement->InitialSpeed = 8000.f;
+	ProjectileMovement->MaxSpeed = 8000.f;
 	ProjectileMovement->bRotationFollowsVelocity = true;
 	ProjectileMovement->bShouldBounce = false;
 	ProjectileMovement->ProjectileGravityScale = 0.0f;
-
-	// Life span
-	InitialLifeSpan = LifeSpan;
 }
 
 void ABulletProjectile::BeginPlay()
@@ -67,5 +65,31 @@ void ABulletProjectile::OnHit(UPrimitiveComponent* HitComp, AActor* OtherActor,
 		HitButton->OnButtonClicked();
 	}
 
-	Destroy();
+	ReturnToPool();
+}
+
+void ABulletProjectile::SpawnFromPool(const FTransform& BulletTransform)
+{
+	SetActorTransform(BulletTransform);	
+
+	FVector Forward = BulletTransform.GetRotation().GetForwardVector();
+	ProjectileMovement->Velocity = Forward * ProjectileMovement->InitialSpeed;
+	ProjectileMovement->Activate();
+
+	GetWorld()->GetTimerManager().SetTimer(LifeSpanTimer,
+		this, &ABulletProjectile::ReturnToPool,
+		LifeSpan, false
+	);
+}
+
+void ABulletProjectile::ReturnToPool()
+{
+	GetWorld()->GetTimerManager().ClearTimer(LifeSpanTimer);
+
+	if (mOwner)
+	{
+		mOwner->ReturnBullet(this);
+		ProjectileMovement->Deactivate();
+		return;
+	}
 }

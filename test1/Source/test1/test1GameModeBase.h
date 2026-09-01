@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
+#include "GameFramework/Actor.h"
 #include "test1GameModeBase.generated.h"
 
 UCLASS()
@@ -24,14 +25,23 @@ public:
 	UFUNCTION(BlueprintImplementableEvent, Category = "Score")
 		void OnDisplayScore(const int32 currentScore);
 
+	UFUNCTION(BlueprintCallable, Category = "BulletPool")
+		AActor* GetBulletPool() const { return mBulletPool; };
+
 protected:
 	virtual void BeginPlay() override;
 
 	UFUNCTION(BlueprintCallable, Category = "Button")
 		FTransform GetRandomButtonTransform() const;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "BulletPool")
+		TSubclassOf<AActor> BulletPoolClass;
+
 private:
 	int32 mCurrentScore;
 
 	FTimerHandle mSpawnButtonTimer;
+
+	UPROPERTY()
+		AActor* mBulletPool;
 };

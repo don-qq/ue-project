@@ -1,0 +1,67 @@
+#include "BulletProjectile.h"
+#include "ClickButton.h"
+#include "Kismet/GameplayStatics.h"
+
+ABulletProjectile::ABulletProjectile()
+{
+	PrimaryActorTick.bCanEverTick = false;
+
+	// Collision, Root
+	CollisionComp = CreateDefaultSubobject<USphereComponent>(TEXT("SphereComp"));
+	CollisionComp->InitSphereRadius(10.f);
+	CollisionComp->SetCollisionProfileName(TEXT("Projectile"));
+
+	CollisionComp->SetNotifyRigidBodyCollision(true);
+	CollisionComp->OnComponentHit.AddDynamic(this, &ABulletProjectile::OnHit);
+	RootComponent = CollisionComp;
+
+	// Mesh
+	MeshComp = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComp"));
+	
+	static ConstructorHelpers::FObjectFinder<UStaticMesh> SphereMesh(TEXT("/Engine/BasicShapes/Sphere"));
+	if (SphereMesh.Succeeded())
+	{
+		MeshComp->SetStaticMesh(SphereMesh.Object);
+	}
+
+	static ConstructorHelpers::FObjectFinder<UMaterial> WhiteMat(TEXT("/Engine/BasicShapes/BasicShapeMaterial"));
+	if (WhiteMat.Succeeded())
+	{
+		MeshComp->SetMaterial(0, WhiteMat.Object);
+	}
+
+	MeshComp->SetRelativeScale3D(FVector(0.15f, 0.15f, 0.15f));
+	MeshComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	MeshComp->SetupAttachment(RootComponent);
+
+	// Projectile movement
+	ProjectileMovement = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileComp"));
+	ProjectileMovement->UpdatedComponent = RootComponent;
+	ProjectileMovement->InitialSpeed = 5000.0f;
+	ProjectileMovement->MaxSpeed = 5000.0f;
+	ProjectileMovement->bRotationFollowsVelocity = true;
+	ProjectileMovement->bShouldBounce = false;
+	ProjectileMovement->ProjectileGravityScale = 0.0f;
+
+	// Life span
+	InitialLifeSpan = LifeSpan;
+}
+
+void ABulletProjectile::BeginPlay()
+{
+	Super::BeginPlay();
+}
+
+void ABulletProjectile::OnHit(UPrimitiveComponent* HitComp, AActor* OtherActor,
+	UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
+{
+	if (!OtherActor || OtherActor == GetOwner()) return;
+
+	auto HitButton = Cast<AClickButton>(OtherActor);
+	if (HitButton)
+	{
+		HitButton->OnButtonClicked();
+	}
+
+	Destroy();
+}

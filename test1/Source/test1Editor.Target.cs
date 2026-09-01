@@ -10,6 +10,8 @@ public class test1EditorTarget : TargetRules
 		Type = TargetType.Editor;
 		DefaultBuildSettings = BuildSettingsVersion.V2;
 
+		bUseUnityBuild = true;
+
 		ExtraModuleNames.AddRange( new string[] { "test1" } );
 	}
 }

@@ -1,5 +1,4 @@
 #include "ScoreBoard.h"
-#include "Kismet/GameplayStatics.h"
 #include "test1GameModeBase.h"
 
 AScoreBoard::AScoreBoard()
@@ -22,19 +21,8 @@ AScoreBoard::AScoreBoard()
 	ScoreText->SetHorizontalAlignment(EHTA_Center);
 }
 
-void AScoreBoard::BeginPlay()
+void AScoreBoard::UpdateDisplay(const int32 currentScore)
 {
-	Super::BeginPlay();
-
-	UpdateDisplay();
-}
-
-void AScoreBoard::UpdateDisplay()
-{
-	auto myGameMode = Cast<Atest1GameModeBase>(UGameplayStatics::GetGameMode(GetWorld()));
-	int32 currentScore = 0;
-	if(myGameMode) currentScore = myGameMode->GetScore();
-
 	FString NewText = Prefix + FString::FromInt(currentScore);
 	ScoreText->SetText(FText::FromString(NewText));
 }

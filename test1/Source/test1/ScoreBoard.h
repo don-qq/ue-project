@@ -14,14 +14,12 @@ public:
 	AScoreBoard();
 
 	UFUNCTION(BlueprintCallable, Category = "Score")
-		void UpdateDisplay();
+		void UpdateDisplay(const int32 currentScore);
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 		UTextRenderComponent* ScoreText;
 
 protected:
-	virtual void BeginPlay() override;
-
 	UPROPERTY(EditAnywhere, Category = "Display")
 		FString Prefix;
 };

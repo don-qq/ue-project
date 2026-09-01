@@ -1,6 +1,7 @@
 #include "BulletProjectile.h"
 #include "ClickButton.h"
 #include "Kismet/GameplayStatics.h"
+#include "GameFramework/Character.h"
 
 ABulletProjectile::ABulletProjectile()
 {
@@ -8,7 +9,7 @@ ABulletProjectile::ABulletProjectile()
 
 	// Collision, Root
 	CollisionComp = CreateDefaultSubobject<USphereComponent>(TEXT("SphereComp"));
-	CollisionComp->InitSphereRadius(10.f);
+	CollisionComp->InitSphereRadius(5.f);
 	CollisionComp->SetCollisionProfileName(TEXT("Projectile"));
 
 	CollisionComp->SetNotifyRigidBodyCollision(true);
@@ -30,15 +31,15 @@ ABulletProjectile::ABulletProjectile()
 		MeshComp->SetMaterial(0, WhiteMat.Object);
 	}
 
-	MeshComp->SetRelativeScale3D(FVector(0.15f, 0.15f, 0.15f));
+	MeshComp->SetRelativeScale3D(FVector(0.1f, 0.1f, 0.1f));
 	MeshComp->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	MeshComp->SetupAttachment(RootComponent);
 
 	// Projectile movement
 	ProjectileMovement = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileComp"));
 	ProjectileMovement->UpdatedComponent = RootComponent;
-	ProjectileMovement->InitialSpeed = 5000.0f;
-	ProjectileMovement->MaxSpeed = 5000.0f;
+	ProjectileMovement->InitialSpeed = 8000.0f;
+	ProjectileMovement->MaxSpeed = 8000.0f;
 	ProjectileMovement->bRotationFollowsVelocity = true;
 	ProjectileMovement->bShouldBounce = false;
 	ProjectileMovement->ProjectileGravityScale = 0.0f;
@@ -56,6 +57,9 @@ void ABulletProjectile::OnHit(UPrimitiveComponent* HitComp, AActor* OtherActor,
 	UPrimitiveComponent* OtherComp, FVector NormalImpulse, const FHitResult& Hit)
 {
 	if (!OtherActor || OtherActor == GetOwner()) return;
+
+	auto playerCharacter = UGameplayStatics::GetPlayerCharacter(GetWorld(), 0);
+	if (playerCharacter && OtherActor == playerCharacter) return;
 
 	auto HitButton = Cast<AClickButton>(OtherActor);
 	if (HitButton)

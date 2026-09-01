@@ -18,15 +18,20 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Score")
 		void ResetScore();
 
-	UFUNCTION(BlueprintCallable, Category = "Button")
-		void SpawnNewButton();
+	UFUNCTION(BlueprintImplementableEvent, Category = "Button")
+		void OnSpawnButton(const FTransform& newButtonTransform);
 
-	UFUNCTION(BlueprintCallable, Category = "Score")
-		int32 GetScore() const { return mCurrentScore; }
+	UFUNCTION(BlueprintImplementableEvent, Category = "Score")
+		void OnDisplayScore(const int32 currentScore);
 
 protected:
 	virtual void BeginPlay() override;
 
+	UFUNCTION(BlueprintCallable, Category = "Button")
+		FTransform GetRandomButtonTransform() const;
+
 private:
 	int32 mCurrentScore;
+
+	FTimerHandle mSpawnButtonTimer;
 };

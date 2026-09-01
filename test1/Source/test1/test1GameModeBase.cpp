@@ -37,6 +37,7 @@ void Atest1GameModeBase::AddScore()
 void Atest1GameModeBase::ResetScore()
 {
 	mCurrentScore = 0;
+	OnDisplayScore(mCurrentScore);
 }
 
 FTransform Atest1GameModeBase::GetRandomButtonTransform() const

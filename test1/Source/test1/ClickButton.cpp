@@ -46,7 +46,9 @@ void AClickButton::OnButtonClicked()
 		auto myGameMode = Cast<Atest1GameModeBase>(UGameplayStatics::GetGameMode(GetWorld()));
 		myGameMode->AddScore();
 		
+		GetWorldTimerManager().ClearTimer(mClickTimer);
 		Destroy();
+		return;
 	}
 
 	SetActorScale3D(FVector(0.8f, 0.8f, 0.8f));

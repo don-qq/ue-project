@@ -4,8 +4,7 @@
 #include "Components/ProgressBar.h"
 
 AClickButton::AClickButton()
-	: MaxButtonHealth(2)
-	, mButtonHealth(0)
+	: mButtonHealth(0)
 	, mCanClick(true)
 {
 	PrimaryActorTick.bCanEverTick = false;
@@ -36,9 +35,10 @@ AClickButton::AClickButton()
 	// HealthBar
 	HealthBarWidget = CreateDefaultSubobject<UWidgetComponent>(TEXT("HealthBarWidget"));
 	HealthBarWidget->SetupAttachment(RootComponent);
+
 	HealthBarWidget->SetRelativeLocation(FVector(0, 0, 120));
 	HealthBarWidget->SetWidgetSpace(EWidgetSpace::Screen);
-	HealthBarWidget->SetDrawSize(FVector2D(200, 30));
+	HealthBarWidget->SetDrawSize(FVector2D(180, 20));
 }
 
 void AClickButton::BeginPlay()

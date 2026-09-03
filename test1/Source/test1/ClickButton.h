@@ -33,8 +33,8 @@ protected:
 	UFUNCTION(BlueprintCallable, Category = "Health")
 		void UpdateHealthBar();
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
-		int MaxButtonHealth;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Health")
+		int MaxButtonHealth = 2;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Health")
 		int mButtonHealth;

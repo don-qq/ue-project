@@ -19,7 +19,8 @@ void Atest1GameModeBase::BeginPlay()
 	}
 
 	OnDisplayScore(mCurrentScore);
-	OnSpawnButton(GetRandomButtonTransform());
+	int ButtonNum = MaxButtonNum;
+	while(ButtonNum--) OnSpawnButton(GetRandomButtonTransform());
 }
 
 void Atest1GameModeBase::AddScore()
@@ -43,7 +44,7 @@ void Atest1GameModeBase::ResetScore()
 FTransform Atest1GameModeBase::GetRandomButtonTransform() const
 {
 	float randomX = FMath::RandRange(-2000.f, -100.f);
-	float randomY = FMath::RandRange(-530.f, -40.f);
+	float randomY = FMath::RandRange(-1530.f, 960.f);
 	FVector buttonPosition(randomX, randomY, 80.f);
 
 	float randomYaw = FMath::RandRange(0.f, 360.f);

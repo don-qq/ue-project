@@ -37,6 +37,9 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "BulletPool")
 		TSubclassOf<AActor> BulletPoolClass;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Button")
+		int MaxButtonNum = 1;
+
 private:
 	int32 mCurrentScore;
 

@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "Components/StaticMeshComponent.h"
+#include "Components/WidgetComponent.h"
 #include "ClickButton.generated.h"
 
 UCLASS()
@@ -22,10 +23,20 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Components")
 		UStaticMeshComponent* ButtonMesh;
 
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Health")
+		UWidgetComponent* HealthBarWidget;
+
 protected:
 	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+
+	UFUNCTION(BlueprintCallable, Category = "Health")
+		void UpdateHealthBar();
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Health")
+		int MaxButtonHealth;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Health")
 		int mButtonHealth;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Button")

@@ -30,7 +30,7 @@ AWeaponBase::AWeaponBase()
 	}
 
 	MeshComp->SetRelativeScale3D(FVector(-0.2f, 0.12f, 1.5f));
-	MeshComp->SetRelativeRotation(FRotator(0.f, 0.f, 0.f));
+	MeshComp->SetRelativeRotation(FRotator(-90.f, 0.f, 0.f));
 }
 
 void AWeaponBase::UpdateMeshForType()

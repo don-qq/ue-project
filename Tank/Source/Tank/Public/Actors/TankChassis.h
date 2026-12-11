@@ -17,12 +17,6 @@ public:
 	void SetForwardInput(float input) { mForwardInput = input; }
 	void SetTurnInput(float input) { mTurnInput = input; }
 
-	UFUNCTION(BlueprintCallable, Category = "Tank")
-	void SetTurret(class UTurretComponent* comp) { Turret = comp; }
-
-	UFUNCTION(BlueprintCallable, Category = "Tank")
-	void SetGunBarrel(class UGunBarrelComponent* comp) { GunBarrel = comp; }
-
 protected:
 	virtual void BeginPlay() override;
 
@@ -31,6 +25,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tank")
 	class UTurretComponent* Turret;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tank")
+	class UCameraBaseComponent* View;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tank")
 	class UGunBarrelComponent* GunBarrel;

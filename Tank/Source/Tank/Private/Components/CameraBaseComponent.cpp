@@ -12,6 +12,18 @@ UCameraBaseComponent::UCameraBaseComponent()
 	SpringArm->bEnableCameraLag = true;
 	SpringArm->CameraLagSpeed = CameraLagSpeed;
 	SpringArm->SetRelativeLocation(SpringArmLocation);
-	
-	
+
+	Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
+	Camera->SetupAttachment(SpringArm);
+	Camera->SetRelativeRotation(CameraRotation);
+}
+
+void UCameraBaseComponent::BeginPlay()
+{
+	Super::BeginPlay();
+}
+
+void UCameraBaseComponent::TickComponent(float deltaTime, ELevelTick tickType, FActorComponentTickFunction* tickFunc)
+{
+	Super::TickComponent(deltaTime, tickType, tickFunc);
 }

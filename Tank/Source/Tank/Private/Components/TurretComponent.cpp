@@ -7,19 +7,19 @@ UTurretComponent::UTurretComponent()
 {
 	PrimaryComponentTick.bCanEverTick = true;
 
-}
+	TurretMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("TurretMeshComponent"));
+	TurretMesh->SetupAttachment(this);
 
-void UTurretComponent::RotationCompensation(float input)
-{
-	if (input == 0.0f) return;
-
-	RotateYaw(-input);
+	TurretMesh->SetRelativeScale3D(FVector(2.5f, 2.5f, 0.9f));
+	TurretMesh->SetRelativeLocation(FVector(0.0f, 0.0f, 45.0f));
 }
 
 void UTurretComponent::BeginPlay()
 {
 	Super::BeginPlay();
 
+	FBasicShapeLoad::LoadRes(TurretMesh, EMeshType::Cube);
+	FBasicShapeLoad::LoadRes(TurretMesh, EMatType::White);
 }
 
 void UTurretComponent::TickComponent(float deltaTime, ELevelTick tickType, FActorComponentTickFunction* tickFunc)
@@ -30,6 +30,13 @@ void UTurretComponent::TickComponent(float deltaTime, ELevelTick tickType, FActo
 	if(input == 0.0f) return;
 
 	RotateYaw(input);
+}
+
+void UTurretComponent::RotationCompensation(float input)
+{
+	if (input == 0.0f) return;
+
+	RotateYaw(-input);
 }
 
 void UTurretComponent::RotateYaw(float yaw)

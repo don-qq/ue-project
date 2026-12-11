@@ -16,9 +16,6 @@ public:
 
 	void SetMouseXInput(float input) { mMouseXInput = input; }
 
-	UFUNCTION(BlueprintCallable, Category = "Turret")
-	void SetTurretMesh(class UStaticMeshComponent* comp) { TurretMesh = comp; }
-
 protected:
 	virtual void BeginPlay() override;	
 	virtual void TickComponent(float deltaTime, ELevelTick tickType, FActorComponentTickFunction* tickFunc) override;

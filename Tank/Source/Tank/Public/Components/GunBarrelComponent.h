@@ -14,9 +14,6 @@ public:
 
 	void SetMouseYInput(float input) { mMouseYInput = input; }
 
-	UFUNCTION(BlueprintCallable, Category = "GunBarrel")
-	void SetGunBarrelMesh(class UStaticMeshComponent* comp) { GunBarrelMesh = comp; }
-
 protected:
 	virtual void BeginPlay() override;
 	virtual void TickComponent(float deltaTime, ELevelTick tickType, FActorComponentTickFunction* tickFunc) override;

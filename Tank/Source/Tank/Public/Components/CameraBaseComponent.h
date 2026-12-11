@@ -6,6 +6,8 @@
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class TANK_API UCameraBaseComponent : public USceneComponent
 {
+	GENERATED_BODY()
+
 public:
 	UCameraBaseComponent();
 	
@@ -22,17 +24,17 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
 	class UCameraComponent* Camera;
 
-	UPROPERTY(EditDefaultOnly, BlueprintReadOnly, Category = "Camera")
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
 	FVector SpringArmLocation = FVector(-580.0f, 0, 350.0f);
 
-	UPROPERTY(EditDefaultOnly, BlueprintReadOnly, Category = "Camera")
-	FRotator CameraRotation = FRotator(0.0f, -10.0f, 0.0f);
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
+	FRotator CameraRotation = FRotator(-10.0f, 0.0f, 0.0f);
 
-	UPROPERTY(EditDefaultOnly, BlueprintReadOnly, Category = "Camera", meta=( MinValue = 0 ))
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta=( MinValue = 0 ))
 	float SpringLength = 300.0f;
 
-	UPROPERTY(EditDefaultOnly, BlueprintReadOnly, Category = "Camera", meta = ( MinValue = 0 ))
-	float CameraLagSpeed = 6.0f;
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = ( MinValue = 0 ))
+	float CameraLagSpeed = 0.0f;
 
 private:
 	float mMouseXInput;

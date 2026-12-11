@@ -4,14 +4,28 @@
 #include "Utils/BasicShapeLoad.h"
 #include "Components/TurretComponent.h"
 #include "Components/GunBarrelComponent.h"
+#include "UObject/ConstructorHelpers.h"
+#include "Components/CameraBaseComponent.h"
 
 ATankChassis::ATankChassis()
 {
 	PrimaryActorTick.bCanEverTick = true;
 
-	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("MeshComponent"));
-	Mesh->SetCollisionProfileName(TEXT("Pawn"));
+	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ChassisMeshComponent"));
 	RootComponent = Mesh;
+
+	Mesh->SetCollisionProfileName(TEXT("Pawn"));
+	Mesh->SetSimulatePhysics(true);
+	Mesh->SetRelativeScale3D(FVector(4.0f, 3.0f, 1.0f));
+
+	Turret = CreateDefaultSubobject<UTurretComponent>(TEXT("TurretComponent"));
+	Turret->SetRelativeLocation(FVector(0.0f, 0.0f, 50.0f));
+	Turret->SetRelativeScale3D(FVector(0.25f, 0.33f, 1.0f));
+
+	GunBarrel = CreateDefaultSubobject<UGunBarrelComponent>(TEXT("GunBarrelComponent"));
+	GunBarrel->SetRelativeLocation(FVector(60.0f, 0.0f, 45.0f));
+
+	View = CreateDefaultSubobject<UCameraBaseComponent>(TEXT("ViewComponent"));
 
 	bUseControllerRotationYaw = false;
 }
@@ -20,6 +34,12 @@ void ATankChassis::BeginPlay()
 {
 	Super::BeginPlay();
 
+	FBasicShapeLoad::LoadRes(Mesh, EMeshType::Cube);
+	FBasicShapeLoad::LoadRes(Mesh, EMatType::White);
+
+	Turret->AttachToComponent(Mesh, FAttachmentTransformRules::KeepRelativeTransform);
+	GunBarrel->AttachToComponent(Turret, FAttachmentTransformRules::KeepRelativeTransform);
+	View->AttachToComponent(Turret, FAttachmentTransformRules::KeepRelativeTransform);
 }
 
 void ATankChassis::Tick(float deltaTime)

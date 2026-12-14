@@ -18,6 +18,8 @@ protected:
 	virtual void BeginPlay();
 	virtual void TickComponent(float deltaTime, ELevelTick tickType, FActorComponentTickFunction* tickFunc);
 
+	void Rotate(float yaw, float pitch);
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
 	class USpringArmComponent* SpringArm;
 
@@ -33,10 +35,22 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta=( MinValue = 0 ))
 	float SpringLength = 300.0f;
 
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = ( MinValue = 0 ))
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta=( MinValue = 0 ))
 	float CameraLagSpeed = 0.0f;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
+	float YawSensitivity = 0.8f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
+	float PitchSensitivity = 0.7f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
+	float MinPitch = -20.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
+	float MaxPitch = 40.0f;
+
 private:
-	float mMouseXInput;
-	float mMouseYInput;
+	float mMouseXInput = 0.0f;
+	float mMouseYInput = 0.0f;
 };

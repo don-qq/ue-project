@@ -35,3 +35,21 @@ void UGunBarrelComponent::TickComponent(float deltaTime, ELevelTick tickType, FA
 	UE_LOG(LogTemp, Warning, TEXT("[test] gun barrel rot: %f"), rot.Pitch);
 	SetRelativeRotation(rot);
 }
+
+void UGunBarrelComponent::TurnTo(FRotator target, float deltaTime)
+{
+	FRotator rot = GetRelativeRotation();
+	float diffPitch = FMath::FindDeltaAngleDegrees(rot.Pitch, target.Pitch);
+	float speed = diffPitch / deltaTime;
+	if (FMath::Abs(speed) > MaxTurnSpeed)
+	{
+		float deltaPitch = MaxTurnSpeed * deltaTime;
+		if (speed > 0) rot.Pitch += deltaPitch;
+		else rot.Pitch -= deltaPitch;
+	}
+
+	else rot.Pitch = target.Pitch;
+
+	rot.Pitch = FMath::ClampAngle(rot.Pitch, MinPitch, MaxPitch);
+	SetRelativeRotation(rot);
+}

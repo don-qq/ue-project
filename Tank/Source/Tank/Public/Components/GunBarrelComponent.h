@@ -11,6 +11,7 @@ class TANK_API UGunBarrelComponent : public USceneComponent
 
 public:
 	UGunBarrelComponent();
+	void TurnTo(FRotator target, float deltaTime);
 
 	void SetMouseYInput(float input) { mMouseYInput = input; }
 
@@ -29,6 +30,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GunBarrel")
 	float MaxPitch = 40.0f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GunBarrel")
+	float MaxTurnSpeed = 90.0f;
 
 private:
 	float mMouseYInput = 0.0f;

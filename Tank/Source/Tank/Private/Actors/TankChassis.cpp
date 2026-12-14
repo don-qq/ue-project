@@ -5,7 +5,7 @@
 #include "Components/TurretComponent.h"
 #include "Components/GunBarrelComponent.h"
 #include "UObject/ConstructorHelpers.h"
-#include "Components/CameraBaseComponent.h"
+#include "Components/TankViewComponent.h"
 
 ATankChassis::ATankChassis()
 {
@@ -25,7 +25,9 @@ ATankChassis::ATankChassis()
 	GunBarrel = CreateDefaultSubobject<UGunBarrelComponent>(TEXT("GunBarrelComponent"));
 	GunBarrel->SetRelativeLocation(FVector(60.0f, 0.0f, 45.0f));
 
-	View = CreateDefaultSubobject<UCameraBaseComponent>(TEXT("ViewComponent"));
+	TankView = CreateDefaultSubobject<UTankViewComponent>(TEXT("TankViewComponent"));
+	TankView->SetRelativeLocation(FVector(0.0f, 0.0f, 50.0f));
+	TankView->SetRelativeScale3D(FVector(0.25f, 0.33f, 1.0f));
 
 	bUseControllerRotationYaw = false;
 }
@@ -39,7 +41,7 @@ void ATankChassis::BeginPlay()
 
 	Turret->AttachToComponent(Mesh, FAttachmentTransformRules::KeepRelativeTransform);
 	GunBarrel->AttachToComponent(Turret, FAttachmentTransformRules::KeepRelativeTransform);
-	View->AttachToComponent(Turret, FAttachmentTransformRules::KeepRelativeTransform);
+	TankView->AttachToComponent(Mesh, FAttachmentTransformRules::KeepRelativeTransform);
 }
 
 void ATankChassis::Tick(float deltaTime)
@@ -52,6 +54,9 @@ void ATankChassis::Tick(float deltaTime)
 	FRotator rot(0.0f, mTurnInput * TurnSpeed * deltaTime, 0.0f);
 	AddActorLocalRotation(rot);
 	if(Turret != nullptr) Turret->RotationCompensation(rot.Yaw);
+	if(TankView != nullptr) TankView->RotationCompensation(rot.Yaw, rot.Pitch);
+
+	CalculateComponentInput(deltaTime);
 }
 
 void ATankChassis::SetupPlayerInputComponent(UInputComponent* input)
@@ -60,6 +65,16 @@ void ATankChassis::SetupPlayerInputComponent(UInputComponent* input)
 
 	input->BindAxis("MoveForward", this, &ATankChassis::SetForwardInput);
 	input->BindAxis("Turn", this, &ATankChassis::SetTurnInput);
-	if(Turret != nullptr) input->BindAxis("MouseX", Turret, &UTurretComponent::SetMouseXInput);
-	if(GunBarrel != nullptr) input->BindAxis("MouseY", GunBarrel, &UGunBarrelComponent::SetMouseYInput);
+
+	if(TankView != nullptr) {
+		input->BindAxis("MouseX", TankView, &UTankViewComponent::SetMouseXInput);
+		input->BindAxis("MouseY", TankView, &UTankViewComponent::SetMouseYInput);
+	}
+}
+
+void ATankChassis::CalculateComponentInput(float deltaTime)
+{
+	FRotator target = TankView->GetRelativeRotation();
+	Turret->TurnTo(target, deltaTime);
+	GunBarrel->TurnTo(target, deltaTime);
 }

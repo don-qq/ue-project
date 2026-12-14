@@ -45,3 +45,20 @@ void UTurretComponent::RotateYaw(float yaw)
 	rot.Yaw += yaw;
 	SetRelativeRotation(rot);
 }
+
+void UTurretComponent::TurnTo(FRotator target, float deltaTime)
+{
+	FRotator rot = GetRelativeRotation();
+	float diffYaw = FMath::FindDeltaAngleDegrees(rot.Yaw, target.Yaw);
+	float speed = diffYaw / deltaTime;
+	if (FMath::Abs(speed) > MaxTurnSpeed)
+	{
+		float deltaYaw = MaxTurnSpeed * deltaTime;
+		if(speed > 0) rot.Yaw += deltaYaw;
+		else rot.Yaw -= deltaYaw;
+	} 
+
+	else rot.Yaw = target.Yaw;
+
+	SetRelativeRotation(rot);
+}

@@ -21,9 +21,25 @@ UCameraBaseComponent::UCameraBaseComponent()
 void UCameraBaseComponent::BeginPlay()
 {
 	Super::BeginPlay();
+
+
 }
 
 void UCameraBaseComponent::TickComponent(float deltaTime, ELevelTick tickType, FActorComponentTickFunction* tickFunc)
 {
 	Super::TickComponent(deltaTime, tickType, tickFunc);
+
+	float yaw = mMouseXInput * YawSensitivity;
+	float pitch = mMouseYInput * PitchSensitivity;
+	Rotate(yaw, pitch);
+}
+
+void UCameraBaseComponent::Rotate(float yaw, float pitch)
+{
+	FRotator rot = GetRelativeRotation();
+	rot.Yaw += yaw;
+	rot.Pitch += pitch;
+	rot.Pitch = FMath::ClampAngle(rot.Pitch, MinPitch, MaxPitch);
+
+	SetRelativeRotation(rot);
 }

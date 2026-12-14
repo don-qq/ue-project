@@ -11,14 +11,14 @@ class TANK_API ATankChassis : public APawn
 
 public:
 	ATankChassis();
-	virtual void Tick(float deltaTime) override;
-	virtual void SetupPlayerInputComponent(class UInputComponent* input) override;
-
+	
 	void SetForwardInput(float input) { mForwardInput = input; }
 	void SetTurnInput(float input) { mTurnInput = input; }
 
 protected:
 	virtual void BeginPlay() override;
+	virtual void Tick(float deltaTime) override;
+	virtual void SetupPlayerInputComponent(class UInputComponent* input) override;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tank")
 	class UStaticMeshComponent* Mesh;
@@ -27,7 +27,7 @@ protected:
 	class UTurretComponent* Turret;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tank")
-	class UCameraBaseComponent* View;
+	class UTankViewComponent* TankView;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tank")
 	class UGunBarrelComponent* GunBarrel;
@@ -39,6 +39,8 @@ protected:
 	float TurnSpeed = 90.0f;
 	
 private:
+	void CalculateComponentInput(float deltaTime);
+
 	float mForwardInput = 0;
 	float mTurnInput = 0;
 };

@@ -13,6 +13,7 @@ class TANK_API UTurretComponent : public USceneComponent
 public:	
 	UTurretComponent();
 	void RotationCompensation(float input);
+	void TurnTo(FRotator target, float deltaTime);
 
 	void SetMouseXInput(float input) { mMouseXInput = input; }
 
@@ -25,6 +26,9 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Turret")
 	float YawSensitivity = 0.8f;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Turret")
+	float MaxTurnSpeed = 120.0f;
 
 private:
 	void RotateYaw(float yaw);

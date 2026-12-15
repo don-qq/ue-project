@@ -19,14 +19,14 @@ ATankChassis::ATankChassis()
 	Mesh->SetRelativeScale3D(FVector(4.0f, 3.0f, 1.0f));
 
 	Turret = CreateDefaultSubobject<UTurretComponent>(TEXT("TurretComponent"));
-	Turret->SetRelativeLocation(FVector(0.0f, 0.0f, 50.0f));
+	Turret->SetRelativeLocation(FVector(0.0f, 0.0f, 51.0f));
 	Turret->SetRelativeScale3D(FVector(0.25f, 0.33f, 1.0f));
 
 	GunBarrel = CreateDefaultSubobject<UGunBarrelComponent>(TEXT("GunBarrelComponent"));
 	GunBarrel->SetRelativeLocation(FVector(60.0f, 0.0f, 45.0f));
 
 	TankView = CreateDefaultSubobject<UTankViewComponent>(TEXT("TankViewComponent"));
-	TankView->SetRelativeLocation(FVector(0.0f, 0.0f, 50.0f));
+	TankView->SetRelativeLocation(FVector(0.0f, 0.0f, 51.0f));
 	TankView->SetRelativeScale3D(FVector(0.25f, 0.33f, 1.0f));
 
 	bUseControllerRotationYaw = false;
@@ -70,6 +70,9 @@ void ATankChassis::SetupPlayerInputComponent(UInputComponent* input)
 		input->BindAxis("MouseX", TankView, &UTankViewComponent::SetMouseXInput);
 		input->BindAxis("MouseY", TankView, &UTankViewComponent::SetMouseYInput);
 	}
+
+	if(GunBarrel != nullptr) input->BindAction("ShootShell", IE_Pressed, GunBarrel, &UGunBarrelComponent::ShootShell);
+
 }
 
 void ATankChassis::CalculateComponentInput(float deltaTime)

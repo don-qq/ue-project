@@ -1,6 +1,7 @@
 #include "Components/GunBarrelComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Utils/BasicShapeLoad.h"
+#include "Actors/TankShell.h"
 
 UGunBarrelComponent::UGunBarrelComponent()
 {
@@ -12,6 +13,8 @@ UGunBarrelComponent::UGunBarrelComponent()
 	GunBarrelMesh->SetRelativeScale3D(FVector(3.0f, 0.5f, 0.5f));
 	GunBarrelMesh->SetRelativeLocation(FVector(150.0f, 0.0f, 0.0f));
 	GunBarrelMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
+	ShellClass = ATankShell::StaticClass();
 }
 
 void UGunBarrelComponent::BeginPlay()
@@ -52,4 +55,15 @@ void UGunBarrelComponent::TurnTo(FRotator target, float deltaTime)
 
 	rot.Pitch = FMath::ClampAngle(rot.Pitch, MinPitch, MaxPitch);
 	SetRelativeRotation(rot);
+}
+
+void UGunBarrelComponent::ShootShell()
+{
+	FVector muzzlePos = GetComponentLocation() + GetForwardVector() * 300.0f;
+	FRotator muzzleRot = GetComponentRotation();
+
+	ATankShell* shell = GetWorld()->SpawnActor<ATankShell>(ShellClass, muzzlePos, muzzleRot);
+	if(shell) shell->SetShooter(this->GetOwner());
+
+	UE_LOG(LogTemp, Warning, TEXT("shoot shell!"));
 }

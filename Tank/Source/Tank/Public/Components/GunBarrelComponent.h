@@ -12,6 +12,7 @@ class TANK_API UGunBarrelComponent : public USceneComponent
 public:
 	UGunBarrelComponent();
 	void TurnTo(FRotator target, float deltaTime);
+	void ShootShell();
 
 	void SetMouseYInput(float input) { mMouseYInput = input; }
 
@@ -21,6 +22,9 @@ protected:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GunBarrel")
 	class UStaticMeshComponent* GunBarrelMesh;
+
+	UPROPERTY(EditAnywhere, Category = "GunBarrel")
+	TSubclassOf<class ATankShell> ShellClass;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "GunBarrel")
 	float PitchSensitivity = 0.7f;

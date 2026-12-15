@@ -14,7 +14,8 @@ AProjectileBase::AProjectileBase(const FObjectInitializer& objectInit)
 	RootComponent = CollisionSphere;
 
 	CollisionSphere->SetSphereRadius(6.0f);
-	CollisionSphere->SetCollisionProfileName(TEXT("Projectile"));
+	CollisionSphere->SetCollisionProfileName(TEXT("BlockAll"));
+	CollisionSphere->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 
 	ShellMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ShellMesh"));
 	ShellMesh->SetupAttachment(RootComponent);
@@ -42,8 +43,10 @@ void AProjectileBase::BeginPlay()
 
 void AProjectileBase::OnHitCallback(UPrimitiveComponent* hitComp, AActor* otherActor, UPrimitiveComponent* otherComp, FVector normalImpulse, const FHitResult& hit)
 {
-	if (mHasExploded || otherActor == nullptr || otherActor == Shooter) return;
+	if (mHasExploded == true || otherActor == nullptr || otherActor == Shooter) return;
 	mHasExploded = true;
+
+	UE_LOG(LogTemp, Warning, TEXT("on hit call, hit: %s"), *otherActor->GetName());
 
 	AController* controller = Shooter ? Shooter->GetInstigatorController() : nullptr;
 	CauseDamage(otherActor, hit, controller);

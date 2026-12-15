@@ -9,6 +9,7 @@ ATankShell::ATankShell(const FObjectInitializer& objectInit)
 : Super(objectInit)
 {
 	CollisionSphere->SetSphereRadius(25.0f);
+
 	ShellMesh->SetRelativeScale3D(FVector(0.5f, 0.5f, 0.5f));
 }
 

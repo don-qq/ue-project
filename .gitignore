@@ -1,0 +1,14 @@
+﻿################################################################################
+# 此 .gitignore 文件已由 Microsoft(R) Visual Studio 自动创建。
+################################################################################
+
+/Sources
+/Tank/Saved
+/Tank/Platforms
+/Tank/Intermediate
+/Tank/Content
+/Tank/Config
+/Tank/Binaries/Win64
+/Tank/.vs/Tank
+/Tank/Tank.sln
+/Tank/Tank.uproject

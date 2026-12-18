@@ -2,7 +2,7 @@
 #include "CameraBaseComponent.h"
 #include "TankViewComponent.generated.h"
 
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS()
 class TANK_API UTankViewComponent : public UCameraBaseComponent
 {
 	GENERATED_BODY()

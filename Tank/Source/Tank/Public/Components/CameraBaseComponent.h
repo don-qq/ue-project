@@ -3,7 +3,7 @@
 #include "Components/SceneComponent.h"
 #include "CameraBaseComponent.generated.h"
 
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS()
 class TANK_API UCameraBaseComponent : public USceneComponent
 {
 	GENERATED_BODY()

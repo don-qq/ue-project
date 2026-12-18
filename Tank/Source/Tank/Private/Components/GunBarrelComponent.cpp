@@ -13,13 +13,13 @@ UGunBarrelComponent::UGunBarrelComponent()
 	GunBarrelMesh->SetRelativeScale3D(FVector(3.0f, 0.5f, 0.5f));
 	GunBarrelMesh->SetRelativeLocation(FVector(150.0f, 0.0f, 0.0f));
 	GunBarrelMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-
-	ShellClass = ATankShell::StaticClass();
 }
 
 void UGunBarrelComponent::BeginPlay()
 {
 	Super::BeginPlay();
+
+	if (ShellClass == nullptr) ShellClass = ATankShell::StaticClass();
 
 	FBasicShapeLoad::LoadRes(GunBarrelMesh, EMeshType::Cube);
 	FBasicShapeLoad::LoadRes(GunBarrelMesh, EMatType::White);

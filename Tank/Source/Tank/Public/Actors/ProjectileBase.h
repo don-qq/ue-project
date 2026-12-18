@@ -21,7 +21,7 @@ protected:
 	class USphereComponent* CollisionSphere;
 
 	UPROPERTY(VisibleAnywhere, Category = "Projectile")
-	class UStaticMeshComponent* ShellMesh;
+	class UStaticMeshComponent* ProjectileMesh;
 
 	UPROPERTY(VisibleAnywhere, Category = "Projectile")
 	class UProjectileMovementComponent* ProjectileMove;

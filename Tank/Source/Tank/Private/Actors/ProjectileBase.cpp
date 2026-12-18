@@ -17,11 +17,11 @@ AProjectileBase::AProjectileBase(const FObjectInitializer& objectInit)
 	CollisionSphere->SetCollisionProfileName(TEXT("BlockAll"));
 	CollisionSphere->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 
-	ShellMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ShellMesh"));
-	ShellMesh->SetupAttachment(RootComponent);
-	ShellMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	ProjectileMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ProjectileMesh"));
+	ProjectileMesh->SetupAttachment(RootComponent);
+	ProjectileMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
-	ShellMesh->SetRelativeScale3D(FVector(0.12f, 0.12f, 0.12f));
+	ProjectileMesh->SetRelativeScale3D(FVector(0.12f, 0.12f, 0.12f));
 
 	ProjectileMove = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileMove"));
 	ProjectileMove->SetUpdatedComponent(RootComponent);

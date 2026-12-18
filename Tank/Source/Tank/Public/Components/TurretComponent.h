@@ -5,7 +5,7 @@
 #include "TurretComponent.generated.h"
 
 
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS()
 class TANK_API UTurretComponent : public USceneComponent
 {
 	GENERATED_BODY()

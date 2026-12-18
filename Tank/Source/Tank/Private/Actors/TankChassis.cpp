@@ -19,16 +19,22 @@ ATankChassis::ATankChassis()
 	Mesh->SetRelativeScale3D(FVector(4.0f, 3.0f, 1.0f));
 
 	Turret = CreateDefaultSubobject<UTurretComponent>(TEXT("TurretComponent"));
+	Turret->SetupAttachment(RootComponent);
+
 	Turret->SetRelativeLocation(FVector(0.0f, 0.0f, 51.0f));
 	Turret->SetRelativeScale3D(FVector(0.25f, 0.33f, 1.0f));
-
+	
 	GunBarrel = CreateDefaultSubobject<UGunBarrelComponent>(TEXT("GunBarrelComponent"));
-	GunBarrel->SetRelativeLocation(FVector(60.0f, 0.0f, 45.0f));
+	GunBarrel->SetupAttachment(Turret);
 
+	GunBarrel->SetRelativeLocation(FVector(60.0f, 0.0f, 45.0f));
+	
 	TankView = CreateDefaultSubobject<UTankViewComponent>(TEXT("TankViewComponent"));
+	TankView->SetupAttachment(RootComponent);
+
 	TankView->SetRelativeLocation(FVector(0.0f, 0.0f, 51.0f));
 	TankView->SetRelativeScale3D(FVector(0.25f, 0.33f, 1.0f));
-
+	
 	bUseControllerRotationYaw = false;
 }
 
@@ -38,10 +44,6 @@ void ATankChassis::BeginPlay()
 
 	FBasicShapeLoad::LoadRes(Mesh, EMeshType::Cube);
 	FBasicShapeLoad::LoadRes(Mesh, EMatType::White);
-
-	Turret->AttachToComponent(Mesh, FAttachmentTransformRules::KeepRelativeTransform);
-	GunBarrel->AttachToComponent(Turret, FAttachmentTransformRules::KeepRelativeTransform);
-	TankView->AttachToComponent(Mesh, FAttachmentTransformRules::KeepRelativeTransform);
 }
 
 void ATankChassis::Tick(float deltaTime)

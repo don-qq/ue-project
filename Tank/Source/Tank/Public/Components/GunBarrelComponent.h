@@ -4,7 +4,7 @@
 #include "Components/SceneComponent.h"
 #include "GunBarrelComponent.generated.h"
 
-UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
+UCLASS()
 class TANK_API UGunBarrelComponent : public USceneComponent 
 {
 	GENERATED_BODY()

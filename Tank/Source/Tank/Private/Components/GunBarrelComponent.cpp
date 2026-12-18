@@ -2,6 +2,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Utils/BasicShapeLoad.h"
 #include "Actors/TankShell.h"
+#include "../TankPlayerController.h"
 
 UGunBarrelComponent::UGunBarrelComponent()
 {
@@ -21,6 +22,14 @@ void UGunBarrelComponent::BeginPlay()
 
 	if (ShellClass == nullptr) ShellClass = ATankShell::StaticClass();
 
+	APawn* pawn = Cast<APawn>(GetOwner());
+	if (pawn != nullptr)
+	{
+		TankController = Cast<ATankPlayerController>(pawn->GetController());
+
+		UE_LOG(LogTemp, Warning, TEXT("get controller: %s"), TankController ? *TankController->GetName() : TEXT(""));
+	}
+
 	FBasicShapeLoad::LoadRes(GunBarrelMesh, EMeshType::Cube);
 	FBasicShapeLoad::LoadRes(GunBarrelMesh, EMatType::White);
 }
@@ -30,13 +39,32 @@ void UGunBarrelComponent::TickComponent(float deltaTime, ELevelTick tickType, FA
 	Super::TickComponent(deltaTime, tickType, tickFunc);
 
 	float input = mMouseYInput * PitchSensitivity;
-	if(input == 0.0f) return;
+	if(input != 0.0f) 
+	{
+		FRotator rot = GetRelativeRotation();
+		rot.Pitch += input;
+		rot.Pitch = FMath::ClampAngle(rot.Pitch, MinPitch, MaxPitch);
+		UE_LOG(LogTemp, Warning, TEXT("[test] gun barrel rot: %f"), rot.Pitch);
+		SetRelativeRotation(rot);
+	}
 
-	FRotator rot = GetRelativeRotation();
-	rot.Pitch += input;
-	rot.Pitch = FMath::ClampAngle(rot.Pitch, MinPitch, MaxPitch);
-	UE_LOG(LogTemp, Warning, TEXT("[test] gun barrel rot: %f"), rot.Pitch);
-	SetRelativeRotation(rot);
+	mShootShellTimer -= deltaTime;
+	if (TankController != nullptr)
+	{
+		if (mShootShellTimer <= 0)
+		{
+			TankController->SetCrosshairActive(true);
+		}
+
+		else
+		{
+			TankController->SetCrosshairActive(false);
+		}
+
+		float progress = 1 - mShootShellTimer / ShootShellCooldown;
+		if(progress >= 1.0f) progress = 0.0f;
+		TankController->SetFillProgress(progress);
+	}
 }
 
 void UGunBarrelComponent::TurnTo(FRotator target, float deltaTime)
@@ -59,11 +87,14 @@ void UGunBarrelComponent::TurnTo(FRotator target, float deltaTime)
 
 void UGunBarrelComponent::ShootShell()
 {
+	if(mShootShellTimer > 0) return;
+	mShootShellTimer = ShootShellCooldown;
+
 	FVector muzzlePos = GetComponentLocation() + GetForwardVector() * 300.0f;
 	FRotator muzzleRot = GetComponentRotation();
 
 	ATankShell* shell = GetWorld()->SpawnActor<ATankShell>(ShellClass, muzzlePos, muzzleRot);
-	if(shell) shell->SetShooter(this->GetOwner());
+	if(shell != nullptr) shell->SetShooter(this->GetOwner());
 
 	UE_LOG(LogTemp, Warning, TEXT("shoot shell!"));
 }

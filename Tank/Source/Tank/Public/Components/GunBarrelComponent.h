@@ -38,6 +38,13 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GunBarrel")
 	float MaxTurnSpeed = 90.0f;
 
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "GunBarrel")
+	float ShootShellCooldown = 2.0f;
+
+	UPROPERTY()
+	class ATankPlayerController* TankController;
+
 private:
 	float mMouseYInput = 0.0f;
+	float mShootShellTimer = 0.0f;
 };

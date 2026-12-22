@@ -27,7 +27,7 @@ void UGunBarrelComponent::BeginPlay()
 	{
 		TankController = Cast<ATankPlayerController>(pawn->GetController());
 
-		UE_LOG(LogTemp, Warning, TEXT("get controller: %s"), TankController ? *TankController->GetName() : TEXT(""));
+		// UE_LOG(LogTemp, Warning, TEXT("get controller: %s"), TankController ? *TankController->GetName() : TEXT(""));
 	}
 
 	FBasicShapeLoad::LoadRes(GunBarrelMesh, EMeshType::Cube);
@@ -44,7 +44,7 @@ void UGunBarrelComponent::TickComponent(float deltaTime, ELevelTick tickType, FA
 		FRotator rot = GetRelativeRotation();
 		rot.Pitch += input;
 		rot.Pitch = FMath::ClampAngle(rot.Pitch, MinPitch, MaxPitch);
-		UE_LOG(LogTemp, Warning, TEXT("[test] gun barrel rot: %f"), rot.Pitch);
+		// UE_LOG(LogTemp, Warning, TEXT("[test] gun barrel rot: %f"), rot.Pitch);
 		SetRelativeRotation(rot);
 	}
 
@@ -96,5 +96,5 @@ void UGunBarrelComponent::ShootShell()
 	ATankShell* shell = GetWorld()->SpawnActor<ATankShell>(ShellClass, muzzlePos, muzzleRot);
 	if(shell != nullptr) shell->SetShooter(this->GetOwner());
 
-	UE_LOG(LogTemp, Warning, TEXT("shoot shell!"));
+	// UE_LOG(LogTemp, Warning, TEXT("shoot shell!"));
 }

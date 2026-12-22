@@ -20,13 +20,13 @@ UStaticMesh* FBasicShapeLoad::LoadRes(UStaticMeshComponent* comp, EMeshType type
 	if(const FString* item = MeshRes.Find(type))
 	{
 		FString path = BASIC_SHAPE_ROOT + *item;
-		UE_LOG(LogTemp, Warning, TEXT("res path: %s"), *path);
+		// UE_LOG(LogTemp, Warning, TEXT("res path: %s"), *path);
 		UStaticMesh* found = GetRes<UStaticMesh>(path);
 		if(found == nullptr) return nullptr;
 
 		if(comp != nullptr) 
 		{
-			UE_LOG(LogTemp, Warning, TEXT("found res: %s"), *found->GetName());
+			// UE_LOG(LogTemp, Warning, TEXT("found res: %s"), *found->GetName());
 			comp->SetStaticMesh(found);
 		}
 		
@@ -41,14 +41,14 @@ UMaterial* FBasicShapeLoad::LoadRes(UStaticMeshComponent* comp, EMatType type)
 	if (const FString* item = MatRes.Find(type))
 	{
 		FString path = BASIC_SHAPE_ROOT + *item;
-		UE_LOG(LogTemp, Warning, TEXT("res path: %s"), *path);
+		// UE_LOG(LogTemp, Warning, TEXT("res path: %s"), *path);
 		UMaterial* found = GetRes<UMaterial>(path);
 		if (found == nullptr) return nullptr;
 		if (comp == nullptr) return found;
 
 		if(comp != nullptr)
 		{
-			UE_LOG(LogTemp, Warning, TEXT("found res: %s"), *found->GetName());
+			// UE_LOG(LogTemp, Warning, TEXT("found res: %s"), *found->GetName());
 			comp->SetMaterial(0, found);
 		}
 		

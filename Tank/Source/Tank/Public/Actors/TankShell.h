@@ -30,6 +30,6 @@ protected:
 	float RadialDamage = 50.0f;
 
 	UPROPERTY(EditAnywhere, Category = "Damage")
-	float ExplosionRadius = 300.0f;
+	float ExplosionRadius = 500.0f;
 };
 

@@ -74,8 +74,8 @@ void AProjectileBase::CauseDamage(AActor* otherActor, const FHitResult& hit, ACo
 		hit,
 		controller,
 		Shooter,
-		nullptr
+		UDamageType::StaticClass()
 	);
 
-	UE_LOG(LogTemp, Warning, TEXT("cause point damage!"));
+	// UE_LOG(LogTemp, Warning, TEXT("cause point damage!"));
 }

@@ -5,6 +5,7 @@
 #include "Utils/BasicShapeLoad.h"
 #include "Kismet/GameplayStatics.h"
 #include "Particles/ParticleSystemComponent.h"
+#include "DrawDebugHelpers.h"
 
 ATankShell::ATankShell(const FObjectInitializer& objectInit)
 : Super(objectInit)
@@ -45,13 +46,23 @@ void ATankShell::CauseDamage(AActor* otherActor, const FHitResult& hit, AControl
 	UGameplayStatics::ApplyRadialDamage(
 		GetWorld(),
 		RadialDamage,
-		hit.Location,
+		hit.ImpactPoint,
 		ExplosionRadius,
-		nullptr,
+		UDamageType::StaticClass(),
 		TArray<AActor*> { Shooter },
 		Shooter,
 		controller,
 		false
+	);
+
+	DrawDebugSphere(
+		GetWorld(),
+		hit.ImpactPoint,
+		ExplosionRadius,
+		32,
+		FColor::Red,
+		0,
+		3.0f
 	);
 
 	if(ProjectileMesh != nullptr)
@@ -69,5 +80,5 @@ void ATankShell::CauseDamage(AActor* otherActor, const FHitResult& hit, AControl
 		ShellExplosion->Activate();
 	}
 
-	UE_LOG(LogTemp, Warning, TEXT("cause radial damage!"));
+	// UE_LOG(LogTemp, Warning, TEXT("cause radial damage!"));
 }

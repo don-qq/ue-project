@@ -5,7 +5,6 @@
 #include "Utils/BasicShapeLoad.h"
 #include "Kismet/GameplayStatics.h"
 #include "Particles/ParticleSystemComponent.h"
-#include "DrawDebugHelpers.h"
 
 ATankShell::ATankShell(const FObjectInitializer& objectInit)
 : Super(objectInit)
@@ -53,16 +52,6 @@ void ATankShell::CauseDamage(AActor* otherActor, const FHitResult& hit, AControl
 		Shooter,
 		controller,
 		false
-	);
-
-	DrawDebugSphere(
-		GetWorld(),
-		hit.ImpactPoint,
-		ExplosionRadius,
-		32,
-		FColor::Red,
-		0,
-		3.0f
 	);
 
 	if(ProjectileMesh != nullptr)

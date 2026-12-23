@@ -12,6 +12,7 @@ UTurretComponent::UTurretComponent()
 
 	TurretMesh->SetRelativeScale3D(FVector(2.5f, 2.5f, 0.9f));
 	TurretMesh->SetRelativeLocation(FVector(0.0f, 0.0f, 45.0f));
+	TurretMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 }
 
 void UTurretComponent::BeginPlay()

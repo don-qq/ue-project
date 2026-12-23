@@ -16,15 +16,21 @@ public:
 protected:
 	virtual void BeginPlay() override;
 	virtual void OnCompHit();
-	
+
 	UPROPERTY(VisibleAnywhere, Category = "Projectile")
-	class UDamageSystemComponent* DamageComp;
+	class USphereComponent* CollisionSphere;
 
 	UPROPERTY(VisibleAnywhere, Category = "Projectile")
 	class UBasicShapeComponent* BasicShapeComp;
 
 	UPROPERTY(VisibleAnywhere, Category = "Projectile")
 	class UProjectileMovementComponent* ProjectileMove;
+
+	UPROPERTY(VisibleAnywhere, Category = "Projectile")
+	class UProjectileDamageComponent* DamageComp;
+
+	UPROPERTY(EditAnywhere, Category = "Projectile")
+	float SphereRadius = 6.0f;
 
 	UPROPERTY(EditAnywhere, Category = "LifeSpan")
 	float LifeSpan = 5.0f;

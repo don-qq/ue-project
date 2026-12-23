@@ -1,7 +1,8 @@
 #include "Actors/ProjectileBase.h"
-#include "Components/DamageSystemComponent.h"
+#include "Components/ProjectileDamageComponent.h"
 #include "Components/BasicShapeComponent.h"
 #include "GameFramework/ProjectileMovementComponent.h"
+#include "Components/SphereComponent.h"
 #include "Kismet/GameplayStatics.h"
 
 AProjectileBase::AProjectileBase(const FObjectInitializer& objectInit)
@@ -9,20 +10,17 @@ AProjectileBase::AProjectileBase(const FObjectInitializer& objectInit)
 {
 	PrimaryActorTick.bCanEverTick = false;
 
-	DamageComp = CreateDefaultSubobject<UDamageSystemComponent>(TEXT("DamageComp"));
+	CollisionSphere = CreateDefaultSubobject<USphereComponent>(TEXT("CollisionSphere"));
+	RootComponent = CollisionSphere;
+	CollisionSphere->SetSphereRadius(SphereRadius);
+	CollisionSphere->SetCollisionProfileName("BlockAllDynamic");
+	CollisionSphere->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
 
-	UPrimitiveComponent* collisionComp = DamageComp->GetCollisionComp();
-	if(collisionComp == nullptr)
-	{
-		UE_LOG(LogTemp, Warning, TEXT("collision comp is null"));
-		return;
-	}
-
-	RootComponent = collisionComp;
+	DamageComp = CreateDefaultSubobject<UProjectileDamageComponent>(TEXT("DamageComp"));
+	DamageComp->SetCollision(CollisionSphere);
 
 	BasicShapeComp = CreateDefaultSubobject<UBasicShapeComponent>(TEXT("BasicShapeComp"));
 	BasicShapeComp->SetupAttachment(RootComponent);
-
 	BasicShapeComp->SetCollisionEnable(false);
 	BasicShapeComp->SetMeshType(EMeshType::Sphere);
 	BasicShapeComp->SetRelativeScale3D(FVector(0.20f, 0.20f, 0.20f));

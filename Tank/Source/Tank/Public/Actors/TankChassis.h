@@ -20,6 +20,9 @@ protected:
 	virtual void Tick(float deltaTime) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* input) override;
 
+	UPROPERTY(VisibleAnywhere, Category = "Tank")
+	class UBoxComponent* CollisionBox;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tank")
 	class UStaticMeshComponent* Mesh;
 
@@ -32,11 +35,17 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tank")
 	class UGunBarrelComponent* GunBarrel;
 
+	UPROPERTY(VisibleAnywhere, Category = "Tank")
+	class UTankDamageComponent* DamageComp;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tank")
 	float MoveSpeed = 400.0f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tank")
 	float TurnSpeed = 90.0f;
+
+	UFUNCTION()
+	void HandleCompHit();
 	
 private:
 	void CalculateComponentInput(float deltaTime);

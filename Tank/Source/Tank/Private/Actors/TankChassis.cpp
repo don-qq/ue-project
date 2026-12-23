@@ -6,34 +6,41 @@
 #include "Components/GunBarrelComponent.h"
 #include "UObject/ConstructorHelpers.h"
 #include "Components/TankViewComponent.h"
+#include "Components/TankDamageComponent.h"
+#include "Components/BoxComponent.h"
 
 ATankChassis::ATankChassis()
 {
 	PrimaryActorTick.bCanEverTick = true;
 
-	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ChassisMeshComponent"));
-	RootComponent = Mesh;
+	CollisionBox = CreateDefaultSubobject<UBoxComponent>(TEXT("CollisionBox"));
+	RootComponent = CollisionBox;
+	CollisionBox->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+	CollisionBox->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	CollisionBox->SetSimulatePhysics(true);
+	CollisionBox->SetNotifyRigidBodyCollision(true);
+	CollisionBox->SetBoxExtent(FVector(200.0f, 150.0f, 50.0f));
+	
+	DamageComp = CreateDefaultSubobject<UTankDamageComponent>(TEXT("DamageComponent"));
+	DamageComp->SetCollision(CollisionBox);
+	DamageComp->SetDamageCauser(this);
 
-	Mesh->SetCollisionProfileName(TEXT("Pawn"));
-	Mesh->SetSimulatePhysics(true);
+	Mesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ChassisMeshComponent"));
+	Mesh->SetupAttachment(RootComponent);
 	Mesh->SetRelativeScale3D(FVector(4.0f, 3.0f, 1.0f));
+	Mesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 
 	Turret = CreateDefaultSubobject<UTurretComponent>(TEXT("TurretComponent"));
 	Turret->SetupAttachment(RootComponent);
-
 	Turret->SetRelativeLocation(FVector(0.0f, 0.0f, 51.0f));
-	Turret->SetRelativeScale3D(FVector(0.25f, 0.33f, 1.0f));
 	
 	GunBarrel = CreateDefaultSubobject<UGunBarrelComponent>(TEXT("GunBarrelComponent"));
 	GunBarrel->SetupAttachment(Turret);
-
 	GunBarrel->SetRelativeLocation(FVector(60.0f, 0.0f, 45.0f));
 	
 	TankView = CreateDefaultSubobject<UTankViewComponent>(TEXT("TankViewComponent"));
 	TankView->SetupAttachment(RootComponent);
-
 	TankView->SetRelativeLocation(FVector(0.0f, 0.0f, 51.0f));
-	TankView->SetRelativeScale3D(FVector(0.25f, 0.33f, 1.0f));
 	
 	bUseControllerRotationYaw = false;
 }
@@ -44,6 +51,8 @@ void ATankChassis::BeginPlay()
 
 	FBasicShapeLoad::LoadRes(Mesh, EMeshType::Cube);
 	FBasicShapeLoad::LoadRes(Mesh, EMatType::White);
+
+	if (DamageComp != nullptr) DamageComp->OnCompHit.AddDynamic(this, &ATankChassis::HandleCompHit);
 }
 
 void ATankChassis::Tick(float deltaTime)
@@ -68,7 +77,8 @@ void ATankChassis::SetupPlayerInputComponent(UInputComponent* input)
 	input->BindAxis("MoveForward", this, &ATankChassis::SetForwardInput);
 	input->BindAxis("Turn", this, &ATankChassis::SetTurnInput);
 
-	if(TankView != nullptr) {
+	if(TankView != nullptr) 
+	{
 		input->BindAxis("MouseX", TankView, &UTankViewComponent::SetMouseXInput);
 		input->BindAxis("MouseY", TankView, &UTankViewComponent::SetMouseYInput);
 	}
@@ -82,4 +92,9 @@ void ATankChassis::CalculateComponentInput(float deltaTime)
 	FRotator target = TankView->GetRelativeRotation();
 	Turret->TurnTo(target, deltaTime);
 	GunBarrel->TurnTo(target, deltaTime);
+}
+
+void ATankChassis::HandleCompHit()
+{
+
 }

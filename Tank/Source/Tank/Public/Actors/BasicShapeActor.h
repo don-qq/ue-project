@@ -1,6 +1,6 @@
 #pragma once
 #include "Actors/ActorBase.h"
-#include "Utils/BasicShapeLoad.h"
+#include "Enums/EBasicShapeTypes.h"
 #include "BasicShapeActor.generated.h"
 
 UCLASS()
@@ -15,12 +15,6 @@ protected:
 	virtual void BeginPlay() override;
 
 	UPROPERTY(VisibleAnywhere, Category = "BasicShape")
-	class UStaticMeshComponent* BasicShapeMesh;
-
-	UPROPERTY(EditAnywhere, Category = "BasicShape")
-	EMeshType MeshType = EMeshType::Cube;
-
-	UPROPERTY(EditAnywhere, Category = "BasicShape")
-	EMatType MatType = EMatType::White;
+	class UBasicShapeComponent* BasicShapeMesh;
 };
 

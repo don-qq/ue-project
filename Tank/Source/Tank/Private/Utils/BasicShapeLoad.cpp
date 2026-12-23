@@ -17,7 +17,12 @@ const TMap<EMatType, FString> FBasicShapeLoad::MatRes = {
 
 UStaticMesh* FBasicShapeLoad::LoadRes(UStaticMeshComponent* comp, EMeshType type)
 {
-	if(const FString* item = MeshRes.Find(type))
+	if(type == EMeshType::None)
+	{
+		comp->SetStaticMesh(nullptr);
+	}
+
+	else if(const FString* item = MeshRes.Find(type))
 	{
 		FString path = BASIC_SHAPE_ROOT + *item;
 		// UE_LOG(LogTemp, Warning, TEXT("res path: %s"), *path);
@@ -38,7 +43,12 @@ UStaticMesh* FBasicShapeLoad::LoadRes(UStaticMeshComponent* comp, EMeshType type
 
 UMaterial* FBasicShapeLoad::LoadRes(UStaticMeshComponent* comp, EMatType type)
 {
-	if (const FString* item = MatRes.Find(type))
+	if (type == EMatType::None)
+	{
+		comp->SetMaterial(0, nullptr);
+	}
+
+	else if (const FString* item = MatRes.Find(type))
 	{
 		FString path = BASIC_SHAPE_ROOT + *item;
 		// UE_LOG(LogTemp, Warning, TEXT("res path: %s"), *path);

@@ -12,7 +12,7 @@ public:
 
 protected:
 	virtual void BeginPlay() override;
-	virtual void CauseDamage(AActor* other, const FHitResult& hit, AController* controller) override;
+	virtual void OnCompHit() override;
 
 	UPROPERTY(VisibleAnywhere, Category = "Shell")
 	class UParticleSystemComponent* ShellSpark;
@@ -25,11 +25,5 @@ protected:
 
 	UPROPERTY(EditAnywhere, Category = "Shell")
 	class UParticleSystem* ShellExplosionMat;
-
-	UPROPERTY(EditAnywhere, Category = "Damage")
-	float RadialDamage = 50.0f;
-
-	UPROPERTY(EditAnywhere, Category = "Damage")
-	float ExplosionRadius = 500.0f;
 };
 

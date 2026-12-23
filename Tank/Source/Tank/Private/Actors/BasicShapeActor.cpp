@@ -1,12 +1,11 @@
 #include "Actors/BasicShapeActor.h"
-#include "Components/StaticMeshComponent.h"
+#include "Components/BasicShapeComponent.h"
 
 ABasicShapeActor::ABasicShapeActor(const FObjectInitializer& objectInit)
 : Super(objectInit)
 {
-	BasicShapeMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("BasicShapeMesh"));
+	BasicShapeMesh = CreateDefaultSubobject<UBasicShapeComponent>(TEXT("BasicShapeMesh"));
 	RootComponent = BasicShapeMesh;
-
 
 }
 
@@ -14,6 +13,4 @@ void ABasicShapeActor::BeginPlay()
 {
 	Super::BeginPlay();
 
-	FBasicShapeLoad::LoadRes(BasicShapeMesh, MeshType);
-	FBasicShapeLoad::LoadRes(BasicShapeMesh, MatType);
 }

@@ -1,20 +1,7 @@
 #pragma once
 #include "Utils/LoadHelper.h"
+#include "Enums/EBasicShapeTypes.h"
 #include "CoreMinimal.h"
-
-UENUM(BlueprintType)
-enum class EMeshType : uint8
-{
-	Cube,
-	Sphere,
-	Cylinder,
-};
-
-UENUM(BlueprintType)
-enum class EMatType : uint8
-{
-	White,
-};
 
 class FBasicShapeLoad : public FLoadHelper 
 {

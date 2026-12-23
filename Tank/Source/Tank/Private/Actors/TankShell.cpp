@@ -1,6 +1,6 @@
 #include "Actors/TankShell.h"
-#include "Components/SphereComponent.h"
-#include "Components/StaticMeshComponent.h"
+#include "Components/DamageSystemComponent.h"
+#include "Components/BasicShapeComponent.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Utils/BasicShapeLoad.h"
 #include "Kismet/GameplayStatics.h"
@@ -9,9 +9,10 @@
 ATankShell::ATankShell(const FObjectInitializer& objectInit)
 : Super(objectInit)
 {
-	CollisionSphere->SetSphereRadius(25.0f);
+	DamageComp->SetCollisionSize(25.0f);
+	DamageComp->SetIsExplodable(true);
 
-	ProjectileMesh->SetRelativeScale3D(FVector(0.5f, 0.5f, 0.5f));
+	BasicShapeComp->SetRelativeScale3D(FVector(0.5f, 0.5f, 0.5f));
 	
 	ShellSpark = CreateDefaultSubobject<UParticleSystemComponent>(TEXT("ShellSpark"));
 	ShellSpark->SetupAttachment(RootComponent);
@@ -22,14 +23,13 @@ ATankShell::ATankShell(const FObjectInitializer& objectInit)
 	ShellExplosion->SetupAttachment(RootComponent);
 
 	ShellExplosion->bAutoActivate = false;
+
+	LifeSpanAfterHit = 3.0f;
 }
 
 void ATankShell::BeginPlay()
 {
 	Super::BeginPlay();
-
-	FBasicShapeLoad::LoadRes(ProjectileMesh, EMeshType::Sphere);
-	FBasicShapeLoad::LoadRes(ProjectileMesh, EMatType::White);
 
 	if (ShellSparkMat != nullptr)
 	{
@@ -38,25 +38,13 @@ void ATankShell::BeginPlay()
 	}
 }
 
-void ATankShell::CauseDamage(AActor* otherActor, const FHitResult& hit, AController* controller)
+void ATankShell::OnCompHit()
 {
-	Super::CauseDamage(otherActor, hit, controller);
+	Super::OnCompHit();
 
-	UGameplayStatics::ApplyRadialDamage(
-		GetWorld(),
-		RadialDamage,
-		hit.ImpactPoint,
-		ExplosionRadius,
-		UDamageType::StaticClass(),
-		TArray<AActor*> { Shooter },
-		Shooter,
-		controller,
-		false
-	);
-
-	if(ProjectileMesh != nullptr)
+	if(BasicShapeComp != nullptr)
 	{
-		ProjectileMesh->SetVisibility(false);
+		BasicShapeComp->SetVisibility(false, true);
 	}
 
 	if(ShellSpark != nullptr)
@@ -68,6 +56,4 @@ void ATankShell::CauseDamage(AActor* otherActor, const FHitResult& hit, AControl
 	{
 		ShellExplosion->Activate();
 	}
-
-	// UE_LOG(LogTemp, Warning, TEXT("cause radial damage!"));
 }

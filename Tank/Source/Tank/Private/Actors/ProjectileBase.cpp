@@ -1,8 +1,7 @@
 #include "Actors/ProjectileBase.h"
-#include "Components/SphereComponent.h"
-#include "Components/StaticMeshComponent.h"
+#include "Components/DamageSystemComponent.h"
+#include "Components/BasicShapeComponent.h"
 #include "GameFramework/ProjectileMovementComponent.h"
-#include "Utils/BasicShapeLoad.h"
 #include "Kismet/GameplayStatics.h"
 
 AProjectileBase::AProjectileBase(const FObjectInitializer& objectInit)
@@ -10,18 +9,23 @@ AProjectileBase::AProjectileBase(const FObjectInitializer& objectInit)
 {
 	PrimaryActorTick.bCanEverTick = false;
 
-	CollisionSphere = CreateDefaultSubobject<USphereComponent>(TEXT("CollisionSphere"));
-	RootComponent = CollisionSphere;
+	DamageComp = CreateDefaultSubobject<UDamageSystemComponent>(TEXT("DamageComp"));
 
-	CollisionSphere->SetSphereRadius(6.0f);
-	CollisionSphere->SetCollisionProfileName(TEXT("BlockAll"));
-	CollisionSphere->SetCollisionEnabled(ECollisionEnabled::QueryAndPhysics);
+	UPrimitiveComponent* collisionComp = DamageComp->GetCollisionComp();
+	if(collisionComp == nullptr)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("collision comp is null"));
+		return;
+	}
 
-	ProjectileMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("ProjectileMesh"));
-	ProjectileMesh->SetupAttachment(RootComponent);
-	ProjectileMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	RootComponent = collisionComp;
 
-	ProjectileMesh->SetRelativeScale3D(FVector(0.12f, 0.12f, 0.12f));
+	BasicShapeComp = CreateDefaultSubobject<UBasicShapeComponent>(TEXT("BasicShapeComp"));
+	BasicShapeComp->SetupAttachment(RootComponent);
+
+	BasicShapeComp->SetCollisionEnable(false);
+	BasicShapeComp->SetMeshType(EMeshType::Sphere);
+	BasicShapeComp->SetRelativeScale3D(FVector(0.20f, 0.20f, 0.20f));
 
 	ProjectileMove = CreateDefaultSubobject<UProjectileMovementComponent>(TEXT("ProjectileMove"));
 	ProjectileMove->SetUpdatedComponent(RootComponent);
@@ -30,52 +34,37 @@ AProjectileBase::AProjectileBase(const FObjectInitializer& objectInit)
 	ProjectileMove->bRotationFollowsVelocity = true;
 	ProjectileMove->bShouldBounce = false;
 	ProjectileMove->ProjectileGravityScale = 1.0f;
-
-	CollisionSphere->OnComponentHit.AddDynamic(this, &AProjectileBase::OnHitCallback);
 }
 
 void AProjectileBase::BeginPlay()
 {
 	Super::BeginPlay();
 
+	if(DamageComp != nullptr) DamageComp->OnCompHit.AddDynamic(this, &AProjectileBase::HandleCompHit);
+
 	SetLifeSpan(LifeSpan);
 }
 
-void AProjectileBase::OnHitCallback(UPrimitiveComponent* hitComp, AActor* otherActor, UPrimitiveComponent* otherComp, FVector normalImpulse, const FHitResult& hit)
+void AProjectileBase::HandleCompHit()
 {
-	if (mHasExploded == true || otherActor == nullptr || otherActor == Shooter) return;
-	mHasExploded = true;
+	OnCompHit();
+}
 
-	UE_LOG(LogTemp, Warning, TEXT("on hit call, hit: %s"), *otherActor->GetName());
-
-	AController* controller = Shooter ? Shooter->GetInstigatorController() : nullptr;
-	CauseDamage(otherActor, hit, controller);
-
+void AProjectileBase::OnCompHit()
+{
 	if (ProjectileMove)
 	{
 		ProjectileMove->StopMovementImmediately();
 		ProjectileMove->SetActive(false);
 	}
 
-	if (CollisionSphere)
-	{
-		CollisionSphere->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-	}
-
 	SetLifeSpan(LifeSpanAfterHit);
 }
 
-void AProjectileBase::CauseDamage(AActor* otherActor, const FHitResult& hit, AController* controller)
+void AProjectileBase::SetShooter(AActor* shooter)
 {
-	UGameplayStatics::ApplyPointDamage(
-		otherActor,
-		DirectDamage,
-		-hit.Location,
-		hit,
-		controller,
-		Shooter,
-		UDamageType::StaticClass()
-	);
-
-	// UE_LOG(LogTemp, Warning, TEXT("cause point damage!"));
+	if(DamageComp != nullptr)
+	{
+		DamageComp->SetDamageCauser(shooter);
+	}
 }

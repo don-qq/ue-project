@@ -4,22 +4,15 @@
 UENUM(BlueprintType)
 enum class EMeshType : uint8
 {
+	None,
 	Cube,
 	Sphere,
 	Cylinder,
-	None,
 };
 
 UENUM(BlueprintType)
 enum class EMatType : uint8
 {
-	White,
 	None,
-};
-
-UENUM(BlueprintType)
-enum class ECollisionType : uint8
-{
-	Box,
-	Sphere,
+	White,
 };

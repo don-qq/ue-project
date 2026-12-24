@@ -38,6 +38,12 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "Tank")
 	class UTankDamageComponent* DamageComp;
 
+	UPROPERTY(VisibleAnywhere, Category = "Tank")
+	class UParticleBaseComponent* TankTrailLeft;
+
+	UPROPERTY(VisibleAnywhere, Category = "Tank")
+	class UParticleBaseComponent* TankTrailRight;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tank")
 	float MoveSpeed = 400.0f;
 

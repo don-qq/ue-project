@@ -8,6 +8,7 @@
 #include "Components/TankViewComponent.h"
 #include "Components/TankDamageComponent.h"
 #include "Components/BoxComponent.h"
+#include "Components/ParticleBaseComponent.h"
 
 ATankChassis::ATankChassis()
 {
@@ -41,6 +42,16 @@ ATankChassis::ATankChassis()
 	TankView = CreateDefaultSubobject<UTankViewComponent>(TEXT("TankViewComponent"));
 	TankView->SetupAttachment(RootComponent);
 	TankView->SetRelativeLocation(FVector(0.0f, 0.0f, 51.0f));
+
+	TankTrailLeft = CreateDefaultSubobject<UParticleBaseComponent>(TEXT("TankTrailLeft"));
+	TankTrailLeft->SetupAttachment(RootComponent);
+	TankTrailLeft->SetParticleType(EParticleType::TankTrail);
+	TankTrailLeft->SetRelativeLocation(FVector(-200.0f, -120.0f, -50.0f));
+
+	TankTrailRight = CreateDefaultSubobject<UParticleBaseComponent>(TEXT("TankTrailRight"));
+	TankTrailRight->SetupAttachment(RootComponent);
+	TankTrailRight->SetParticleType(EParticleType::TankTrail);
+	TankTrailRight->SetRelativeLocation(FVector(-200.0f, 120.0f, -50.0f));
 	
 	bUseControllerRotationYaw = false;
 }
@@ -84,7 +95,6 @@ void ATankChassis::SetupPlayerInputComponent(UInputComponent* input)
 	}
 
 	if(GunBarrel != nullptr) input->BindAction("ShootShell", IE_Pressed, GunBarrel, &UGunBarrelComponent::ShootShell);
-
 }
 
 void ATankChassis::CalculateComponentInput(float deltaTime)
@@ -96,5 +106,15 @@ void ATankChassis::CalculateComponentInput(float deltaTime)
 
 void ATankChassis::HandleCompHit()
 {
+	if(mForwardInput > 0.0f)
+	{
+		TankTrailRight->Play(true);
+		TankTrailLeft->Play(true);
+	}
 
+	else
+	{
+		TankTrailRight->Play(false);
+		TankTrailLeft->Play(false);
+	}
 }

@@ -70,8 +70,22 @@ void ATankChassis::Tick(float deltaTime)
 {
 	Super::Tick(deltaTime);
 	
-	FVector move(mForwardInput * MoveSpeed * deltaTime, 0.0f, 0.0f);
-	AddActorLocalOffset(move);
+	float forward = mForwardInput * MoveSpeed * deltaTime;
+	if(!FMath::IsNearlyZero(forward)) AddActorLocalOffset(FVector(forward, 0.0f, 0.0f));
+
+	if(mForwardInput > 0.0f && mLastHitFlag != mHitFlag)
+	{
+		TankTrailLeft->Play(true);
+		TankTrailRight->Play(true);
+	}
+
+	else
+	{
+		TankTrailLeft->Play(false);
+		TankTrailRight->Play(false);
+	}
+
+	mLastHitFlag = mHitFlag;
 
 	FRotator rot(0.0f, mTurnInput * TurnSpeed * deltaTime, 0.0f);
 	AddActorLocalRotation(rot);
@@ -106,15 +120,5 @@ void ATankChassis::CalculateComponentInput(float deltaTime)
 
 void ATankChassis::HandleCompHit()
 {
-	if(mForwardInput > 0.0f)
-	{
-		TankTrailRight->Play(true);
-		TankTrailLeft->Play(true);
-	}
-
-	else
-	{
-		TankTrailRight->Play(false);
-		TankTrailLeft->Play(false);
-	}
+	mHitFlag = !mLastHitFlag;
 }

@@ -58,4 +58,6 @@ private:
 
 	float mForwardInput = 0;
 	float mTurnInput = 0;
+	bool mHitFlag = false;
+	bool mLastHitFlag = false;
 };

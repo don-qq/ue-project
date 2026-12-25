@@ -4,6 +4,8 @@
 #include "Components/SceneComponent.h"
 #include "GunBarrelComponent.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnShellShoot, const FRotator&, direction, float, recoil);
+
 UCLASS()
 class TANK_API UGunBarrelComponent : public USceneComponent 
 {
@@ -13,6 +15,9 @@ public:
 	UGunBarrelComponent();
 	void TurnTo(FRotator target, float deltaTime);
 	void ShootShell();
+
+	UPROPERTY(BlueprintAssignable, Category = "Multicast")
+	FOnShellShoot OnShellShoot;
 
 	void SetMouseYInput(float input) { mMouseYInput = input; }
 

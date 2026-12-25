@@ -12,4 +12,3 @@ public:
 		UE_LOG(LogTemp, Warning, TEXT("%s"), *text);
 	}
 };
-

@@ -9,6 +9,7 @@
 #include "Components/TankDamageComponent.h"
 #include "Components/BoxComponent.h"
 #include "Components/ParticleBaseComponent.h"
+#include "Components/TankRecoilComponent.h"
 
 ATankChassis::ATankChassis()
 {
@@ -46,12 +47,15 @@ ATankChassis::ATankChassis()
 	TankTrailLeft = CreateDefaultSubobject<UParticleBaseComponent>(TEXT("TankTrailLeft"));
 	TankTrailLeft->SetupAttachment(RootComponent);
 	TankTrailLeft->SetParticleType(EParticleType::TankTrail);
-	TankTrailLeft->SetRelativeLocation(FVector(-200.0f, -120.0f, -50.0f));
+	TankTrailLeft->SetRelativeLocation(FVector(-200.0f, -110.0f, -50.0f));
 
 	TankTrailRight = CreateDefaultSubobject<UParticleBaseComponent>(TEXT("TankTrailRight"));
 	TankTrailRight->SetupAttachment(RootComponent);
 	TankTrailRight->SetParticleType(EParticleType::TankTrail);
-	TankTrailRight->SetRelativeLocation(FVector(-200.0f, 120.0f, -50.0f));
+	TankTrailRight->SetRelativeLocation(FVector(-200.0f, 110.0f, -50.0f));
+
+	TankRecoilComp = CreateDefaultSubobject<UTankRecoilComponent>(TEXT("TankRecoilComponent"));
+	TankRecoilComp->BindComponent(Mesh);
 	
 	bUseControllerRotationYaw = false;
 }
@@ -63,7 +67,9 @@ void ATankChassis::BeginPlay()
 	FBasicShapeLoad::LoadRes(Mesh, EMeshType::Cube);
 	FBasicShapeLoad::LoadRes(Mesh, EMatType::White);
 
-	if (DamageComp != nullptr) DamageComp->OnCompHit.AddDynamic(this, &ATankChassis::HandleCompHit);
+	if(DamageComp != nullptr) DamageComp->OnCompHit.AddDynamic(this, &ATankChassis::HandleCompHit);
+	if(GunBarrel != nullptr) GunBarrel->OnShellShoot.AddDynamic(this, &ATankChassis::HandleShellShoot);
+	if(TankRecoilComp != nullptr) TankRecoilComp->OnFinishRespond.AddDynamic(this, &ATankChassis::ResetMesh);
 }
 
 void ATankChassis::Tick(float deltaTime)
@@ -121,4 +127,17 @@ void ATankChassis::CalculateComponentInput(float deltaTime)
 void ATankChassis::HandleCompHit()
 {
 	mHitFlag = !mLastHitFlag;
+}
+
+void ATankChassis::HandleShellShoot(const FRotator& direction, float recoil)
+{
+	TankRecoilComp->RecoilRespond(direction, recoil);
+	Turret->OnRecoilRespond(direction, recoil);
+}
+
+void ATankChassis::ResetMesh()
+{
+	Mesh->SetRelativeLocation(FVector(0.0f, 0.0f, 0.0f));
+	Mesh->SetRelativeScale3D(FVector(4.0f, 3.0f, 1.0f));
+	Mesh->SetRelativeRotation(FRotator(0.0f, 0.0f, 0.0f));
 }

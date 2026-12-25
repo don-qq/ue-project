@@ -14,6 +14,7 @@ public:
 	UTurretComponent();
 	void RotationCompensation(float input);
 	void TurnTo(FRotator target, float deltaTime);
+	void OnRecoilRespond(FRotator direction, float recoil);
 
 	void SetMouseXInput(float input) { mMouseXInput = input; }
 
@@ -24,11 +25,17 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Turret")
 	class UStaticMeshComponent* TurretMesh;
 
+	UPROPERTY(VisibleAnywhere, Category = "Components")
+	class UTankRecoilComponent* TurretRecoilComp;
+
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Turret")
 	float YawSensitivity = 0.8f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Turret")
 	float MaxTurnSpeed = 120.0f;
+
+	UFUNCTION()
+	void ResetMesh();
 
 private:
 	void RotateYaw(float yaw);

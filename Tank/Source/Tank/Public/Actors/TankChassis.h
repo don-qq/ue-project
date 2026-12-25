@@ -23,26 +23,29 @@ protected:
 	UPROPERTY(VisibleAnywhere, Category = "Tank")
 	class UBoxComponent* CollisionBox;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tank")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	class UStaticMeshComponent* Mesh;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tank")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	class UTurretComponent* Turret;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tank")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	class UTankViewComponent* TankView;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Tank")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	class UGunBarrelComponent* GunBarrel;
 
-	UPROPERTY(VisibleAnywhere, Category = "Tank")
+	UPROPERTY(VisibleAnywhere, Category = "Components")
 	class UTankDamageComponent* DamageComp;
 
-	UPROPERTY(VisibleAnywhere, Category = "Tank")
+	UPROPERTY(VisibleAnywhere, Category = "Components")
 	class UParticleBaseComponent* TankTrailLeft;
 
-	UPROPERTY(VisibleAnywhere, Category = "Tank")
+	UPROPERTY(VisibleAnywhere, Category = "Components")
 	class UParticleBaseComponent* TankTrailRight;
+
+	UPROPERTY(VisibleAnywhere, Category = "Components")
+	class UTankRecoilComponent* TankRecoilComp;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Tank")
 	float MoveSpeed = 400.0f;
@@ -52,6 +55,12 @@ protected:
 
 	UFUNCTION()
 	void HandleCompHit();
+
+	UFUNCTION()
+	void HandleShellShoot(const FRotator& direction, float recoil);
+
+	UFUNCTION()
+	void ResetMesh();
 	
 private:
 	void CalculateComponentInput(float deltaTime);

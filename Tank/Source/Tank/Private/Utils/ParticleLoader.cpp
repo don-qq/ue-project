@@ -6,7 +6,7 @@ const FString FParticleLoader::PARTICLE_ROOT = TEXT("/Game/");
 const TMap<EParticleType, FString> FParticleLoader::ParticleRes = {
 	{ EParticleType::ShellTrail, TEXT("M_ShellSpark.M_ShellSpark") },
 	{ EParticleType::ShellExplosion, TEXT("M_ShellExplosion.M_ShellExplosion") },
-	{ EParticleType::TankTrail, TEXT("M_ShellSpark.M_ShellSpark") },
+	{ EParticleType::TankTrail, TEXT("M_TankTrail.M_TankTrail") },
 };
 
 UParticleSystem* FParticleLoader::LoadRes(UParticleSystemComponent* comp, EParticleType type)

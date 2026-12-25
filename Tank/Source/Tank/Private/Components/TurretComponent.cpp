@@ -2,6 +2,7 @@
 #include "Actors/TankChassis.h"
 #include "Components/StaticMeshComponent.h"
 #include "Utils/BasicShapeLoad.h"
+#include "Components/TankRecoilComponent.h"
 
 UTurretComponent::UTurretComponent()
 {
@@ -13,6 +14,9 @@ UTurretComponent::UTurretComponent()
 	TurretMesh->SetRelativeScale3D(FVector(2.5f, 2.5f, 0.9f));
 	TurretMesh->SetRelativeLocation(FVector(0.0f, 0.0f, 45.0f));
 	TurretMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+
+	TurretRecoilComp = CreateDefaultSubobject<UTankRecoilComponent>(TEXT("TankRecoilComponent"));
+	TurretRecoilComp->BindComponent(TurretMesh);
 }
 
 void UTurretComponent::BeginPlay()
@@ -21,6 +25,8 @@ void UTurretComponent::BeginPlay()
 
 	FBasicShapeLoad::LoadRes(TurretMesh, EMeshType::Cube);
 	FBasicShapeLoad::LoadRes(TurretMesh, EMatType::White);
+
+	if(TurretRecoilComp != nullptr) TurretRecoilComp->OnFinishRespond.AddDynamic(this, &UTurretComponent::ResetMesh);
 }
 
 void UTurretComponent::TickComponent(float deltaTime, ELevelTick tickType, FActorComponentTickFunction* tickFunc)
@@ -62,4 +68,16 @@ void UTurretComponent::TurnTo(FRotator target, float deltaTime)
 	else rot.Yaw = target.Yaw;
 
 	SetRelativeRotation(rot);
+}
+
+void UTurretComponent::OnRecoilRespond(FRotator direction, float recoil)
+{
+	TurretRecoilComp->RecoilRespond(direction, recoil);
+}
+
+void UTurretComponent::ResetMesh()
+{
+	TurretMesh->SetRelativeLocation(FVector(0.0f, 0.0f, 45.0f));
+	TurretMesh->SetRelativeScale3D(FVector(2.5f, 2.5f, 0.9f));
+	TurretMesh->SetRelativeRotation(FRotator(0.0f, 0.0f, 0.0f));
 }

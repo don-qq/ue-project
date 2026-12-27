@@ -4,6 +4,7 @@
 #include "Actors/TankShell.h"
 #include "../TankPlayerController.h"
 #include "Utils/VectorTool.h"
+#include "Utils/DebugTool.h"
 
 UGunBarrelComponent::UGunBarrelComponent()
 {
@@ -95,6 +96,6 @@ void UGunBarrelComponent::ShootShell()
 	if(shell != nullptr) shell->SetShooter(this->GetOwner());
 
 	FTransform transform;
-	FVectorTool::GetRelativeTransformToRoot(this, transform);
+	FVectorTool::GetRelativeTransformToRoot(GunBarrelMesh, transform);
 	OnShellShoot.Broadcast(transform.Rotator(), 600.0f);
 }

@@ -4,7 +4,6 @@
 #include "Components/SceneComponent.h"
 #include "TurretComponent.generated.h"
 
-
 UCLASS()
 class TANK_API UTurretComponent : public USceneComponent
 {

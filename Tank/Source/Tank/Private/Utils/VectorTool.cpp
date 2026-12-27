@@ -1,6 +1,7 @@
 #include "Utils/VectorTool.h"
 #include "Components/SceneComponent.h"
 #include "GameFramework/Actor.h"
+#include "Utils/DebugTool.h"
 
 bool FVectorTool::GetRelativeTransformToRoot(USceneComponent* comp, FTransform& out)
 {
@@ -8,9 +9,9 @@ bool FVectorTool::GetRelativeTransformToRoot(USceneComponent* comp, FTransform& 
 	AActor* owner = comp->GetOwner();
 	if(owner == nullptr) return false;
 
-	FTransform compToWorld = comp->GetComponentTransform();
-	FTransform rootToWorld = owner->GetActorTransform();
+	FTransform compInWorld = comp->GetComponentTransform();
+	FTransform rootInWorld = owner->GetActorTransform();
 
-	out = compToWorld * rootToWorld.Inverse();
+	out = compInWorld * rootInWorld.Inverse();
 	return true;
 }

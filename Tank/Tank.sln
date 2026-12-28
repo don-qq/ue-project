@@ -11,61 +11,61 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Games", "Games", "{8E2F6A87
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Programs", "Programs", "{8FE31723-DCE6-3A23-9775-626568AA785E}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "UnrealHeaderTool", "Intermediate\ProjectFiles\UnrealHeaderTool.vcxproj", "{6CA95AD7-36BB-4A50-B527-5DF7823246CE}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Tank", "Intermediate\ProjectFiles\Tank.vcxproj", "{4456F03D-A3DE-46DF-A59C-E359C1EDF420}"
 	ProjectSection(ProjectDependencies) = postProject
 		{FD7C5E1A-CFE4-4FD5-A525-1EB1599A39AC} = {FD7C5E1A-CFE4-4FD5-A525-1EB1599A39AC}
 	EndProjectSection
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "UE4", "Intermediate\ProjectFiles\UE4.vcxproj", "{E85D366B-4534-4CEF-916F-962A7FE7DA11}"
-EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Tank", "Intermediate\ProjectFiles\Tank.vcxproj", "{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "UnrealHeaderTool", "Intermediate\ProjectFiles\UnrealHeaderTool.vcxproj", "{75EF93CF-777C-4FCC-9E37-44E76EDAB945}"
 	ProjectSection(ProjectDependencies) = postProject
 		{FD7C5E1A-CFE4-4FD5-A525-1EB1599A39AC} = {FD7C5E1A-CFE4-4FD5-A525-1EB1599A39AC}
 	EndProjectSection
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnrealBuildTool", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\UnrealBuildTool\UnrealBuildTool.csproj", "{FD7C5E1A-CFE4-4FD5-A525-1EB1599A39AC}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "UE4", "Intermediate\ProjectFiles\UE4.vcxproj", "{53FA7294-7E98-4C7F-8BC9-F005D225E2DB}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationTool", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\AutomationTool.csproj", "{A35B0261-D868-475E-A098-EB14CE6DC89F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UnrealBuildTool", "D:\UE_4.27\Engine\Source\Programs\UnrealBuildTool\UnrealBuildTool.csproj", "{FD7C5E1A-CFE4-4FD5-A525-1EB1599A39AC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllDesktop.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\AllDesktop\AllDesktop.Automation.csproj", "{A9CD1A06-764A-4C53-86CE-2F34B94F0283}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationTool", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\AutomationTool.csproj", "{A35B0261-D868-475E-A098-EB14CE6DC89F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Android.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\Android\Android.Automation.csproj", "{32E3A47E-359A-4F78-AE6C-703B87DE0B97}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllDesktop.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\AllDesktop\AllDesktop.Automation.csproj", "{A9CD1A06-764A-4C53-86CE-2F34B94F0283}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationUtils.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\AutomationUtils\AutomationUtils.Automation.csproj", "{2C96A7F2-B1A3-4258-8E0A-E588FF41A53E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Android.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\Android\Android.Automation.csproj", "{32E3A47E-359A-4F78-AE6C-703B87DE0B97}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuildGraph.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\BuildGraph\BuildGraph.Automation.csproj", "{A002361E-37F9-4124-AF82-CF0D393CB928}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationUtils.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\AutomationUtils\AutomationUtils.Automation.csproj", "{2C96A7F2-B1A3-4258-8E0A-E588FF41A53E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gauntlet.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\Gauntlet\Gauntlet.Automation.csproj", "{767B4F85-AB56-4B00-A033-04C7600ACC3D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BuildGraph.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\BuildGraph\BuildGraph.Automation.csproj", "{A002361E-37F9-4124-AF82-CF0D393CB928}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HoloLens.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\HoloLens\HoloLens.Automation.csproj", "{A9FB8BC6-A93D-4FC3-AC02-91333930505E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gauntlet.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\Gauntlet\Gauntlet.Automation.csproj", "{767B4F85-AB56-4B00-A033-04C7600ACC3D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IOS.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\IOS\IOS.Automation.csproj", "{E1F1261F-DA95-41BD-80C1-60FBE0D37D22}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HoloLens.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\HoloLens\HoloLens.Automation.csproj", "{A9FB8BC6-A93D-4FC3-AC02-91333930505E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Linux.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\Linux\Linux.Automation.csproj", "{EC395254-405B-4030-92CE-E346CC50848D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "IOS.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\IOS\IOS.Automation.csproj", "{E1F1261F-DA95-41BD-80C1-60FBE0D37D22}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Localization.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\Localization\Localization.Automation.csproj", "{C2F959B1-1727-4598-9C32-3D9ACCE72750}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Linux.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\Linux\Linux.Automation.csproj", "{EC395254-405B-4030-92CE-E346CC50848D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lumin.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\Lumin\Lumin.Automation.csproj", "{17779110-5CAB-43A0-9DFB-4DF67DF29B42}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Localization.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\Localization\Localization.Automation.csproj", "{C2F959B1-1727-4598-9C32-3D9ACCE72750}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mac.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\Mac\Mac.Automation.csproj", "{16778681-DAB8-46A4-89F6-927796467995}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lumin.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\Lumin\Lumin.Automation.csproj", "{17779110-5CAB-43A0-9DFB-4DF67DF29B42}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OneSkyLocalization.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\OneSkyLocalization\OneSkyLocalization.Automation.csproj", "{39369368-5603-46DA-BAAE-766BB3CB2B51}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mac.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\Mac\Mac.Automation.csproj", "{16778681-DAB8-46A4-89F6-927796467995}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationScripts.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\Scripts\AutomationScripts.Automation.csproj", "{8AA00D65-0954-4A27-AC0D-FB8B1106120F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OneSkyLocalization.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\OneSkyLocalization\OneSkyLocalization.Automation.csproj", "{39369368-5603-46DA-BAAE-766BB3CB2B51}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TVOS.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\TVOS\TVOS.Automation.csproj", "{E1F1261F-DA95-41BD-81C1-61FBE1D37D22}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationScripts.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\Scripts\AutomationScripts.Automation.csproj", "{8AA00D65-0954-4A27-AC0D-FB8B1106120F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Win.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\Win\Win.Automation.csproj", "{6F6F8E5B-53CA-4C9F-A696-96AA9B8FB128}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TVOS.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\TVOS\TVOS.Automation.csproj", "{E1F1261F-DA95-41BD-81C1-61FBE1D37D22}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XLocLocalization.Automation", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationTool\XLocLocalization\XLocLocalization.Automation.csproj", "{7E2D6784-C9B7-40C6-A89B-0A8AFDDCE60D}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Win.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\Win\Win.Automation.csproj", "{6F6F8E5B-53CA-4C9F-A696-96AA9B8FB128}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationToolLauncher", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\AutomationToolLauncher\AutomationToolLauncher.csproj", "{1D67A316-7EEC-4C07-83E3-BBD9C67AD129}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "XLocLocalization.Automation", "D:\UE_4.27\Engine\Source\Programs\AutomationTool\XLocLocalization\XLocLocalization.Automation.csproj", "{7E2D6784-C9B7-40C6-A89B-0A8AFDDCE60D}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotNETUtilities", "..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Source\Programs\DotNETCommon\DotNETUtilities\DotNETUtilities.csproj", "{5D7D66E8-8C76-4AF9-B3EC-2EF03421D730}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AutomationToolLauncher", "D:\UE_4.27\Engine\Source\Programs\AutomationToolLauncher\AutomationToolLauncher.csproj", "{1D67A316-7EEC-4C07-83E3-BBD9C67AD129}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DotNETUtilities", "D:\UE_4.27\Engine\Source\Programs\DotNETCommon\DotNETUtilities\DotNETUtilities.csproj", "{5D7D66E8-8C76-4AF9-B3EC-2EF03421D730}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Visualizers", "Visualizers", "{1CCEC849-CC72-4C59-8C36-2F7C38706D4C}"
 	ProjectSection(SolutionItems) = preProject
-		..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Extras\VisualStudioDebugging\UE4.natvis = ..\..\..\..\Program Files\Epic Games\UE_4.27\Engine\Extras\VisualStudioDebugging\UE4.natvis
+		D:\UE_4.27\Engine\Extras\VisualStudioDebugging\UE4.natvis = D:\UE_4.27\Engine\Extras\VisualStudioDebugging\UE4.natvis
 	EndProjectSection
 EndProject
 Global
@@ -86,54 +86,54 @@ Global
 		ueSolution=true
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.DebugGame Editor|Win32.ActiveCfg = DebugGame_Program|Win32
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.DebugGame Editor|Win32.Build.0 = DebugGame_Program|Win32
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.DebugGame Editor|Win64.ActiveCfg = DebugGame_Program|x64
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.DebugGame Editor|Win64.Build.0 = DebugGame_Program|x64
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.DebugGame|Win32.ActiveCfg = DebugGame_Program|Win32
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.DebugGame|Win32.Build.0 = DebugGame_Program|Win32
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.DebugGame|Win64.ActiveCfg = DebugGame_Program|x64
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.DebugGame|Win64.Build.0 = DebugGame_Program|x64
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.Development Editor|Win32.ActiveCfg = Development_Program|Win32
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.Development Editor|Win32.Build.0 = Development_Program|Win32
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.Development Editor|Win64.ActiveCfg = Development_Program|x64
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.Development Editor|Win64.Build.0 = Development_Program|x64
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.Development|Win32.ActiveCfg = Development_Program|Win32
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.Development|Win32.Build.0 = Development_Program|Win32
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.Development|Win64.ActiveCfg = Development_Program|x64
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.Development|Win64.Build.0 = Development_Program|x64
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.Shipping|Win32.ActiveCfg = Shipping_Program|Win32
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.Shipping|Win32.Build.0 = Shipping_Program|Win32
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.Shipping|Win64.ActiveCfg = Shipping_Program|x64
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE}.Shipping|Win64.Build.0 = Shipping_Program|x64
-		{E85D366B-4534-4CEF-916F-962A7FE7DA11}.DebugGame Editor|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{E85D366B-4534-4CEF-916F-962A7FE7DA11}.DebugGame Editor|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{E85D366B-4534-4CEF-916F-962A7FE7DA11}.DebugGame|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{E85D366B-4534-4CEF-916F-962A7FE7DA11}.DebugGame|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{E85D366B-4534-4CEF-916F-962A7FE7DA11}.Development Editor|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{E85D366B-4534-4CEF-916F-962A7FE7DA11}.Development Editor|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{E85D366B-4534-4CEF-916F-962A7FE7DA11}.Development|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{E85D366B-4534-4CEF-916F-962A7FE7DA11}.Development|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{E85D366B-4534-4CEF-916F-962A7FE7DA11}.Shipping|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{E85D366B-4534-4CEF-916F-962A7FE7DA11}.Shipping|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.DebugGame Editor|Win32.ActiveCfg = Invalid|Win32
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.DebugGame Editor|Win64.ActiveCfg = DebugGame_Editor|x64
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.DebugGame Editor|Win64.Build.0 = DebugGame_Editor|x64
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.DebugGame|Win32.ActiveCfg = DebugGame|Win32
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.DebugGame|Win32.Build.0 = DebugGame|Win32
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.DebugGame|Win64.ActiveCfg = DebugGame|x64
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.DebugGame|Win64.Build.0 = DebugGame|x64
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.Development Editor|Win32.ActiveCfg = Invalid|Win32
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.Development Editor|Win64.ActiveCfg = Development_Editor|x64
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.Development Editor|Win64.Build.0 = Development_Editor|x64
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.Development|Win32.ActiveCfg = Development|Win32
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.Development|Win32.Build.0 = Development|Win32
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.Development|Win64.ActiveCfg = Development|x64
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.Development|Win64.Build.0 = Development|x64
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.Shipping|Win32.ActiveCfg = Shipping|Win32
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.Shipping|Win32.Build.0 = Shipping|Win32
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.Shipping|Win64.ActiveCfg = Shipping|x64
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5}.Shipping|Win64.Build.0 = Shipping|x64
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.DebugGame Editor|Win32.ActiveCfg = Invalid|Win32
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.DebugGame Editor|Win64.ActiveCfg = DebugGame_Editor|x64
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.DebugGame Editor|Win64.Build.0 = DebugGame_Editor|x64
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.DebugGame|Win32.ActiveCfg = DebugGame|Win32
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.DebugGame|Win32.Build.0 = DebugGame|Win32
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.DebugGame|Win64.ActiveCfg = DebugGame|x64
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.DebugGame|Win64.Build.0 = DebugGame|x64
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.Development Editor|Win32.ActiveCfg = Invalid|Win32
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.Development Editor|Win64.ActiveCfg = Development_Editor|x64
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.Development Editor|Win64.Build.0 = Development_Editor|x64
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.Development|Win32.ActiveCfg = Development|Win32
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.Development|Win32.Build.0 = Development|Win32
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.Development|Win64.ActiveCfg = Development|x64
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.Development|Win64.Build.0 = Development|x64
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.Shipping|Win32.ActiveCfg = Shipping|Win32
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.Shipping|Win32.Build.0 = Shipping|Win32
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.Shipping|Win64.ActiveCfg = Shipping|x64
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420}.Shipping|Win64.Build.0 = Shipping|x64
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.DebugGame Editor|Win32.ActiveCfg = DebugGame_Program|Win32
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.DebugGame Editor|Win32.Build.0 = DebugGame_Program|Win32
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.DebugGame Editor|Win64.ActiveCfg = DebugGame_Program|x64
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.DebugGame Editor|Win64.Build.0 = DebugGame_Program|x64
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.DebugGame|Win32.ActiveCfg = DebugGame_Program|Win32
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.DebugGame|Win32.Build.0 = DebugGame_Program|Win32
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.DebugGame|Win64.ActiveCfg = DebugGame_Program|x64
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.DebugGame|Win64.Build.0 = DebugGame_Program|x64
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.Development Editor|Win32.ActiveCfg = Development_Program|Win32
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.Development Editor|Win32.Build.0 = Development_Program|Win32
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.Development Editor|Win64.ActiveCfg = Development_Program|x64
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.Development Editor|Win64.Build.0 = Development_Program|x64
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.Development|Win32.ActiveCfg = Development_Program|Win32
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.Development|Win32.Build.0 = Development_Program|Win32
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.Development|Win64.ActiveCfg = Development_Program|x64
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.Development|Win64.Build.0 = Development_Program|x64
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.Shipping|Win32.ActiveCfg = Shipping_Program|Win32
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.Shipping|Win32.Build.0 = Shipping_Program|Win32
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.Shipping|Win64.ActiveCfg = Shipping_Program|x64
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945}.Shipping|Win64.Build.0 = Shipping_Program|x64
+		{53FA7294-7E98-4C7F-8BC9-F005D225E2DB}.DebugGame Editor|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{53FA7294-7E98-4C7F-8BC9-F005D225E2DB}.DebugGame Editor|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{53FA7294-7E98-4C7F-8BC9-F005D225E2DB}.DebugGame|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{53FA7294-7E98-4C7F-8BC9-F005D225E2DB}.DebugGame|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{53FA7294-7E98-4C7F-8BC9-F005D225E2DB}.Development Editor|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{53FA7294-7E98-4C7F-8BC9-F005D225E2DB}.Development Editor|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{53FA7294-7E98-4C7F-8BC9-F005D225E2DB}.Development|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{53FA7294-7E98-4C7F-8BC9-F005D225E2DB}.Development|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{53FA7294-7E98-4C7F-8BC9-F005D225E2DB}.Shipping|Win32.ActiveCfg = BuiltWithUnrealBuildTool|Win32
+		{53FA7294-7E98-4C7F-8BC9-F005D225E2DB}.Shipping|Win64.ActiveCfg = BuiltWithUnrealBuildTool|Win32
 		{FD7C5E1A-CFE4-4FD5-A525-1EB1599A39AC}.DebugGame Editor|Win32.ActiveCfg = Development|Any CPU
 		{FD7C5E1A-CFE4-4FD5-A525-1EB1599A39AC}.DebugGame Editor|Win32.Build.0 = Development|Any CPU
 		{FD7C5E1A-CFE4-4FD5-A525-1EB1599A39AC}.DebugGame Editor|Win64.ActiveCfg = Development|Any CPU
@@ -539,9 +539,9 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{E85D366B-4534-4CEF-916F-962A7FE7DA11} = {94A6C6F3-99B3-346E-9557-ABF9D4064DBD}
-		{4B9F572F-BFBC-4FDF-8A81-10C701FF4BB5} = {8E2F6A87-1826-34F4-940C-CC23A48F9FE4}
-		{6CA95AD7-36BB-4A50-B527-5DF7823246CE} = {8FE31723-DCE6-3A23-9775-626568AA785E}
+		{53FA7294-7E98-4C7F-8BC9-F005D225E2DB} = {94A6C6F3-99B3-346E-9557-ABF9D4064DBD}
+		{4456F03D-A3DE-46DF-A59C-E359C1EDF420} = {8E2F6A87-1826-34F4-940C-CC23A48F9FE4}
+		{75EF93CF-777C-4FCC-9E37-44E76EDAB945} = {8FE31723-DCE6-3A23-9775-626568AA785E}
 		{FD7C5E1A-CFE4-4FD5-A525-1EB1599A39AC} = {8FE31723-DCE6-3A23-9775-626568AA785E}
 		{A35B0261-D868-475E-A098-EB14CE6DC89F} = {8FE31723-DCE6-3A23-9775-626568AA785E}
 		{1D67A316-7EEC-4C07-83E3-BBD9C67AD129} = {8FE31723-DCE6-3A23-9775-626568AA785E}

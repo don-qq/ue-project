@@ -1,34 +1,52 @@
 #pragma once
-#include "Components/RecoilRespondComponent.h"
+#include "Components/ActorComponent.h"
 #include "TankRecoilComponent.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnFinishRespond);
 
 UCLASS()
-class TANK_API UTankRecoilComponent : public URecoilRespondComponent
+class TANK_API UTankRecoilComponent : public UActorComponent
 {
 	GENERATED_BODY()
 
 public:
-	UTankRecoilComponent(const FObjectInitializer& objectInit);
-	virtual void RecoilRespond(const FRotator& direction, float recoil) override;
+	UTankRecoilComponent();
+	void RecoilRespond(const FRotator& direction, float recoil);
+
+	void BindComponent(class USceneComponent* comp) { BindComp = comp; }
+	void SetRecoilRotateFactor(float factor) { RecoilRotateFactor = factor; }
+	void SetRecoilMoveFactor(float factor) { RecoilMoveFactor = factor; }
 
 	UPROPERTY(BlueprintAssignable)
 	FOnFinishRespond OnFinishRespond;
 
 protected:
 	virtual void BeginPlay() override;
-	virtual void TickComponent(float deltaTime, ELevelTick tickType, FActorComponentTickFunction* tickFunc) override;
+
+	UPROPERTY(VisibleAnywhere, Category = "Components")
+	class USceneComponent* BindComp;
+
+	UPROPERTY(VisibleAnywhere, Category = "Components")
+	class URecoilRotateComponent* RecoilRotateComp;
+
+	UPROPERTY(VisibleAnywhere, Category = "Components")
+	class URecoilMoveComponent* RecoilMoveComp;
 
 	UPROPERTY(EditAnywhere, Category = "Recoil")
-	float RecoilStiffness = 400.0f;
+	float RecoilRotateFactor = 1.0f;
 
 	UPROPERTY(EditAnywhere, Category = "Recoil")
-	float RecoilDamping = 30.0f;
+	float RecoilMoveFactor = 1.0f;
 
 private:
-	FVector mAxis = FVector();
-	float mImpactFactor = 0.0f;
-	float mRecoilAngVel = 0.0f;
-	float mRecoilAngle = 0.0f;
+	UFUNCTION()
+	void RotateFinish() { mIsRotateFinish = true; AllFinish(); }
+
+	UFUNCTION()
+	void MoveFinish() { mIsMoveFinish = true; AllFinish(); }
+
+	void AllFinish();
+
+	bool mIsRotateFinish = true;
+	bool mIsMoveFinish = true;
 };

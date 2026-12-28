@@ -22,7 +22,14 @@ void UGunBarrelComponent::BeginPlay()
 {
 	Super::BeginPlay();
 
-	if (ShellClass == nullptr) ShellClass = ATankShell::StaticClass();
+	if (ShellClass == nullptr)
+	{
+		ShellClass = FLoadHelper::LoadBlueprintClass<ATankShell>(TEXT("/Game/B_TankShell4.B_TankShell4_C"));
+		if(ShellClass == nullptr)
+		{
+			ShellClass = ATankShell::StaticClass();
+		}
+	}
 
 	APawn* pawn = Cast<APawn>(GetOwner());
 	if (pawn != nullptr)

@@ -9,7 +9,7 @@ class TANK_API UCameraBaseComponent : public USceneComponent
 	GENERATED_BODY()
 
 public:
-	UCameraBaseComponent();
+	UCameraBaseComponent(const FObjectInitializer& objectInit);
 	
 	void SetMouseXInput(float input) { mMouseXInput = input; }
 	void SetMouseYInput(float input) { mMouseYInput = input; }
@@ -18,7 +18,7 @@ protected:
 	virtual void BeginPlay();
 	virtual void TickComponent(float deltaTime, ELevelTick tickType, FActorComponentTickFunction* tickFunc);
 
-	void Rotate(float yaw, float pitch);
+	virtual void Rotate(float yaw, float pitch);
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Camera")
 	class USpringArmComponent* SpringArm;

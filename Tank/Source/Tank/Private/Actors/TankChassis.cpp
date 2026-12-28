@@ -10,6 +10,7 @@
 #include "Components/BoxComponent.h"
 #include "Components/ParticleBaseComponent.h"
 #include "Components/TankRecoilComponent.h"
+#include "Utils/DebugTool.h"
 
 ATankChassis::ATankChassis()
 {
@@ -56,6 +57,8 @@ ATankChassis::ATankChassis()
 
 	TankRecoilComp = CreateDefaultSubobject<UTankRecoilComponent>(TEXT("TankRecoilComponent"));
 	TankRecoilComp->BindComponent(Mesh);
+	TankRecoilComp->SetRecoilRotateFactor(0.5f);
+	TankRecoilComp->SetRecoilMoveFactor(0.1f);
 	
 	bUseControllerRotationYaw = false;
 }
@@ -133,10 +136,12 @@ void ATankChassis::HandleShellShoot(const FRotator& direction, float recoil)
 {
 	TankRecoilComp->RecoilRespond(direction, recoil);
 	Turret->OnRecoilRespond(direction, recoil);
+	TankView->OnRecoilRespond(direction, recoil);
 }
 
 void ATankChassis::ResetMesh()
 {
+	FDebugTool::Print(TEXT("tank"));
 	Mesh->SetRelativeLocation(FVector(0.0f, 0.0f, 0.0f));
 	Mesh->SetRelativeScale3D(FVector(4.0f, 3.0f, 1.0f));
 	Mesh->SetRelativeRotation(FRotator(0.0f, 0.0f, 0.0f));

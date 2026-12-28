@@ -13,7 +13,7 @@ public:
 	UTurretComponent();
 	void RotationCompensation(float input);
 	void TurnTo(FRotator target, float deltaTime);
-	void OnRecoilRespond(FRotator direction, float recoil);
+	void OnRecoilRespond(const FRotator& direction, float recoil);
 
 	void SetMouseXInput(float input) { mMouseXInput = input; }
 

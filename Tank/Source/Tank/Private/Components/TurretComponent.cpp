@@ -3,6 +3,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Utils/BasicShapeLoad.h"
 #include "Components/TankRecoilComponent.h"
+#include "Utils/DebugTool.h"
 
 UTurretComponent::UTurretComponent()
 {
@@ -17,6 +18,8 @@ UTurretComponent::UTurretComponent()
 
 	TurretRecoilComp = CreateDefaultSubobject<UTankRecoilComponent>(TEXT("TankRecoilComponent"));
 	TurretRecoilComp->BindComponent(TurretMesh);
+	TurretRecoilComp->SetRecoilRotateFactor(0.8f);
+	TurretRecoilComp->SetRecoilMoveFactor(0.2f);
 }
 
 void UTurretComponent::BeginPlay()
@@ -70,13 +73,14 @@ void UTurretComponent::TurnTo(FRotator target, float deltaTime)
 	SetRelativeRotation(rot);
 }
 
-void UTurretComponent::OnRecoilRespond(FRotator direction, float recoil)
+void UTurretComponent::OnRecoilRespond(const FRotator& direction, float recoil)
 {
 	TurretRecoilComp->RecoilRespond(direction, recoil);
 }
 
 void UTurretComponent::ResetMesh()
 {
+	FDebugTool::Print(TEXT("turret"));
 	TurretMesh->SetRelativeLocation(FVector(0.0f, 0.0f, 45.0f));
 	TurretMesh->SetRelativeScale3D(FVector(2.5f, 2.5f, 0.9f));
 	TurretMesh->SetRelativeRotation(FRotator(0.0f, 0.0f, 0.0f));

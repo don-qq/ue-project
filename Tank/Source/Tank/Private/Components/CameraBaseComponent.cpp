@@ -2,7 +2,8 @@
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
 
-UCameraBaseComponent::UCameraBaseComponent()
+UCameraBaseComponent::UCameraBaseComponent(const FObjectInitializer& objectInit)
+: Super(objectInit)
 {
 	PrimaryComponentTick.bCanEverTick = true;
 

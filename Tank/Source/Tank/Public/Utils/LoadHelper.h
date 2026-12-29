@@ -12,6 +12,21 @@ public:
 		return res;
 	}
 
+	template<typename TClass>
+	static UClass* LoadBlueprintClass(TSubclassOf<TClass>& outClass, const TCHAR* path)
+	{
+		if(!outClass)
+		{
+			outClass = FLoadHelper::LoadBlueprintClass<TClass>(path);
+			if(!outClass)
+			{
+				outClass = TClass::StaticClass();
+			}
+		}
+
+		return outClass;
+	}
+
 protected:
 	template<typename T>
 	static T* GetRes(const FString& path)

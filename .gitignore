@@ -6,9 +6,7 @@
 /Tank/Saved
 /Tank/Platforms
 /Tank/Intermediate
-/Tank/Content
-/Tank/Config
-/Tank/Binaries/Win64
+/Tank/Binaries
+/Tank/DerivedDataCache
 /Tank/.vs/Tank
-/Tank/Tank.uproject
 /Tank/UBT.bat

@@ -11,7 +11,7 @@ class TANK_API UHealthBarWidget : public UUserWidget
 	GENERATED_BODY()
 
 public:
-	void SetProgressBar(float progress);
+	void SetProgressBarPercent(float percent);
 
 protected:
 	UPROPERTY(meta=(BindWidget))

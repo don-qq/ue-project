@@ -1,7 +1,7 @@
 #include "Blueprint/HealthBarWidget.h"
 #include "Components/ProgressBar.h"
 
-void UHealthBarWidget::SetProgressBar(float progress)
+void UHealthBarWidget::SetProgressBarPercent(float percent)
 {
-	if(HealthBar) HealthBar->SetPercent(FMath::Clamp(progress, 0.0f, 1.0f));
+	if(HealthBar) HealthBar->SetPercent(FMath::Clamp(percent, 0.0f, 1.0f));
 }

@@ -4,8 +4,7 @@
 #include "BasicShapeActor.generated.h"
 
 class UBasicShapeComponent;
-class UWidgetComponent;
-class UHealthBarWidget;
+class UHealthBarComponent;
 
 UCLASS()
 class TANK_API ABasicShapeActor : public AActorBase
@@ -23,12 +22,6 @@ protected:
 	UBasicShapeComponent* BasicShapeMesh;
 
 	UPROPERTY(VisibleAnywhere, Category = "Components")
-	UWidgetComponent* HealthBarComp;
-
-	UPROPERTY(EditAnywhere, Category = "Widget")
-	TSubclassOf<UHealthBarWidget> HealthBarClass;
-
-	UPROPERTY(VisibleAnywhere, Category = "Widget")
-	UHealthBarWidget* HealthBar;
+	UHealthBarComponent* HealthBarComp;
 };
 

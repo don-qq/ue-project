@@ -27,18 +27,6 @@ protected:
 	class UCameraComponent* Camera;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
-	FVector SpringArmLocation = FVector(-580.0f, 0, 350.0f);
-
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
-	FRotator CameraRotation = FRotator(-10.0f, 0.0f, 0.0f);
-
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta=( MinValue = 0 ))
-	float SpringLength = 300.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta=( MinValue = 0 ))
-	float CameraLagSpeed = 0.0f;
-
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")
 	float YawSensitivity = 0.8f;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera")

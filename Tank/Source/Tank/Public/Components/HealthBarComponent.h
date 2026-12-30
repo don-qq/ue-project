@@ -16,6 +16,7 @@ public:
 	void SetMaxHealth(float max, bool resetCurHealth = false) { mMaxHealth = max; UpdateHealthBar(resetCurHealth); }
 	void SetCurHealth(float cur) { mCurHealth = cur; UpdateHealthBar(); }
 	void SetOverHeight(float height) { OverHeight = height; UpdateHealthBar(); }
+	void SetIsVisible(bool b) { mIsVisible = b; UpdateHealthBar(); }
 
 protected:
 	virtual void BeginPlay() override;
@@ -37,4 +38,5 @@ private:
 
 	float mMaxHealth = 0.0f;
 	float mCurHealth = 0.0f;
+	bool mIsVisible = true;
 };

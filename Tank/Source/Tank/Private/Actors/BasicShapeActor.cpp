@@ -18,9 +18,15 @@ void ABasicShapeActor::BeginPlay()
 	Super::BeginPlay();
 
 	HealthBarComp->SetMaxHealth(ActorHealth->GetMaxHealth(), true);
+	HealthBarComp->SetIsVisible(false);
 }
 
 void ABasicShapeActor::OnActorHealthChanged(float newHealth, float deltaHealth)
 {
 	HealthBarComp->SetCurHealth(newHealth);
+}
+
+void ABasicShapeActor::ShowHealthBar(bool show)
+{
+	HealthBarComp->SetIsVisible(show);
 }

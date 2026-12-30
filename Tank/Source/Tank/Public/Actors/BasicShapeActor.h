@@ -14,6 +14,7 @@ class TANK_API ABasicShapeActor : public AActorBase
 public:
 	ABasicShapeActor(const FObjectInitializer& objectInit);
 	virtual void OnActorHealthChanged(float newHealth, float deltaHealth) override;
+	void ShowHealthBar(bool show);
 
 protected:
 	virtual void BeginPlay() override;

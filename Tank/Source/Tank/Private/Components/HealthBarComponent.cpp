@@ -35,4 +35,6 @@ void UHealthBarComponent::UpdateHealthBar(bool resetCurHealth)
 	HealthBarWidget->SetProgressBarPercent(percent);
 
 	HealthBarWidgetComp->SetRelativeLocation(FVector(0.0f, 0.0f, OverHeight));
+
+	HealthBarWidgetComp->SetVisibility(mIsVisible);
 }

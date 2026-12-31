@@ -4,6 +4,9 @@
 #include "TankPlayerController.generated.h"
 
 class AActor;
+class UUserWidget;
+class URingProgressWidget;
+class UPlayerHUDWidget;
 
 UCLASS()
 class TANK_API ATankPlayerController : public APlayerController
@@ -13,22 +16,30 @@ class TANK_API ATankPlayerController : public APlayerController
 public:
 	void SetCrosshairActive(bool active);
 	void SetFillProgress(float progress);
+	void SetHUDNameText(const TCHAR* name);
+	void SetHUDHealthBarPercent(float curHealth, float maxHealth);
 
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float deltaTime) override;
 
 	UPROPERTY(EditAnywhere, Category = "UI")
-	TSubclassOf<class UUserWidget> CrosshairClass;
+	TSubclassOf<UUserWidget> CrosshairClass;
 
 	UPROPERTY(VisibleAnywhere, Category = "UI")
-	class UUserWidget* Crosshair;
+	UUserWidget* Crosshair;
 
 	UPROPERTY(EditAnywhere, Category = "UI")
-	TSubclassOf<class URingProgressWidget> RingProgressClass;
+	TSubclassOf<URingProgressWidget> RingProgressClass;
 
 	UPROPERTY(VisibleAnywhere, Category = "UI")
-	class URingProgressWidget* RingProgress;
+	URingProgressWidget* RingProgress;
+
+	UPROPERTY(EditAnywhere, Category = "UI")
+	TSubclassOf<UPlayerHUDWidget> PlayerHUDWidgetClass;
+
+	UPROPERTY(VisibleAnywhere, Category = "UI")
+	UPlayerHUDWidget* PlayerHUDWidget;
 
 	UPROPERTY(EditAnywhere, Category = "UI")
 	float ShowHealthBarTime = 1.5f;

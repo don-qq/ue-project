@@ -4,6 +4,8 @@
 #include "Engine/World.h"
 #include "Actors/BasicShapeActor.h"
 #include "Actors/PawnBase.h"
+#include "Blueprint/PlayerHUDWidget.h"
+#include "Utils/LoadHelper.h"
 
 void ATankPlayerController::BeginPlay()
 {
@@ -21,6 +23,10 @@ void ATankPlayerController::BeginPlay()
 		RingProgress->AddToViewport();
 		SetFillProgress(0.0f);
 	}
+
+	FLoadHelper::LoadBlueprintClass<UPlayerHUDWidget>(PlayerHUDWidgetClass, TEXT("/Game/W_PlayerHUD.W_PlayerHUD_C"));
+	PlayerHUDWidget = CreateWidget<UPlayerHUDWidget>(this, PlayerHUDWidgetClass);
+	PlayerHUDWidget->AddToViewport();
 }
 
 void ATankPlayerController::Tick(float deltaTime)
@@ -91,4 +97,16 @@ void ATankPlayerController::ShowAimedHealthBar()
 		closeLastAimed();
 		mLastAimed = nullptr;
 	}
+}
+
+void ATankPlayerController::SetHUDHealthBarPercent(float curHealth, float maxHealth)
+{
+	float percent = 0.0f;
+	if(maxHealth != 0.0f) percent = curHealth / maxHealth;
+	PlayerHUDWidget->SetHealthBarPercent(percent);
+}
+
+void ATankPlayerController::SetHUDNameText(const TCHAR* name)
+{
+	PlayerHUDWidget->SetNameText(name);
 }

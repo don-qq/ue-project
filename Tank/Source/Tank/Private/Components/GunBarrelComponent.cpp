@@ -106,3 +106,9 @@ void UGunBarrelComponent::ShootShell()
 	FVectorTool::GetRelativeTransformToRoot(GunBarrelMesh, transform);
 	OnShellShoot.Broadcast(transform.Rotator(), 600.0f);
 }
+
+void UGunBarrelComponent::ShowMeshLineStroke(bool show)
+{
+	GunBarrelMesh->SetCustomDepthStencilValue(1);
+	GunBarrelMesh->SetRenderCustomDepth(show);
+}

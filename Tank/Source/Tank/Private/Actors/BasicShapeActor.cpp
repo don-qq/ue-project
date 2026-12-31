@@ -6,29 +6,19 @@
 ABasicShapeActor::ABasicShapeActor(const FObjectInitializer& objectInit)
 : Super(objectInit)
 {
+	HealthComp->SetMaxHealth(500.0f);
+
 	BasicShapeMesh = CreateDefaultSubobject<UBasicShapeComponent>(TEXT("BasicShapeMesh"));
 	RootComponent = BasicShapeMesh;
-
-	HealthBarComp = CreateDefaultSubobject<UHealthBarComponent>(TEXT("HealthBarComp"));
-	HealthBarComp->SetupAttachment(RootComponent);
 }
 
 void ABasicShapeActor::BeginPlay()
 {
 	Super::BeginPlay();
-
-	HealthBarComp->SetMaxHealth(ActorHealth->GetMaxHealth(), true);
-	HealthBarComp->SetIsVisible(false);
-	HealthBarComp->ShowActorName(*GetName());
 }
 
-void ABasicShapeActor::OnActorHealthChanged(float newHealth, float deltaHealth)
-{
-	HealthBarComp->SetCurHealth(newHealth);
-}
 
-void ABasicShapeActor::ShowHealthBar(bool show)
+void ABasicShapeActor::ShowMeshLineStroke(bool show)
 {
-	HealthBarComp->SetIsVisible(show);
 	BasicShapeMesh->ShowLineStroke(show);
 }

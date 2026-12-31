@@ -3,6 +3,7 @@
 #include "Blueprint/RingProgressWidget.h"
 #include "Engine/World.h"
 #include "Actors/BasicShapeActor.h"
+#include "Actors/PawnBase.h"
 
 void ATankPlayerController::BeginPlay()
 {
@@ -67,29 +68,27 @@ void ATankPlayerController::ShowAimedHealthBar()
 	FCollisionShape box = FCollisionShape::MakeBox(FVector(5.0f, 100.0f, 50.0f));
 	GetWorld()->SweepSingleByChannel(hit, viewLocation, traceEnd, viewRotation.Quaternion(), ECC_Visibility, box, params);
 
-	ABasicShapeActor* target = Cast<ABasicShapeActor>(hit.GetActor());
+	auto closeLastAimed = [this](){
+		APawnBase* last = Cast<APawnBase>(mLastAimed.Get());
+		if(last) last->ShowHealthBar(false);
+	};
+
+	APawnBase* target = Cast<APawnBase>(hit.GetActor());
 	if(target)
 	{
-		ABasicShapeActor* last = Cast<ABasicShapeActor>(mLastAimed.Get());
-		if(last != target)
+		if (mLastAimed.Get() != target)
 		{
-			if(last) last->ShowHealthBar(false);
+			closeLastAimed();
 			target->ShowHealthBar(true);
 		}
-		
+
 		mShowHealthBarTimer = ShowHealthBarTime;
 		mLastAimed = target;
 	}
 
 	if(mShowHealthBarTimer < 0.0f)
 	{
-		auto close = [this](){ mLastAimed = nullptr; };
-
-		ABasicShapeActor* last = Cast<ABasicShapeActor>(mLastAimed.Get());
-		if(last)
-		{
-			last->ShowHealthBar(false);
-			close();
-		}
+		closeLastAimed();
+		mLastAimed = nullptr;
 	}
 }

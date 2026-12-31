@@ -7,11 +7,17 @@
 #include "Components/TankDamageComponent.h"
 #include "Components/TankRecoilComponent.h"
 #include "Components/ParticleBaseComponent.h"
+#include "Components/HealthComponent.h"
+#include "Components/HealthBarComponent.h"
 
-ATankPawn::ATankPawn()
+ATankPawn::ATankPawn(const FObjectInitializer& objectInit)
+: Super(objectInit)
 {
 	PrimaryActorTick.bCanEverTick = true;
 	bUseControllerRotationYaw = false;
+
+	HealthComp->SetMaxHealth(500.0f);
+	HealthBarComp->SetRelativeLocation(FVector(0.0f, 0.0f, 51.0f + 45.0f));
 
 	BoxCollisionComp = CreateDefaultSubobject<UBoxComponent>(TEXT("BoxCollisionComp"));
 	RootComponent = BoxCollisionComp;
@@ -134,4 +140,11 @@ void ATankPawn::CaculateCompInput(float deltaTime)
 	FRotator target = ViewComp->GetRelativeRotation();
 	TurretComp->TurnTo(target, deltaTime);
 	GunBarrelComp->TurnTo(target, deltaTime);
+}
+
+void ATankPawn::ShowMeshLineStroke(bool show)
+{
+	ChassisMeshComp->ShowLineStroke(show);
+	TurretComp->ShowMeshLineStroke(show);
+	GunBarrelComp->ShowMeshLineStroke(show);
 }

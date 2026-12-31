@@ -15,6 +15,7 @@ public:
 	UGunBarrelComponent();
 	void TurnTo(FRotator target, float deltaTime);
 	void ShootShell();
+	void ShowMeshLineStroke(bool show);
 
 	UPROPERTY(BlueprintAssignable, Category = "Multicast")
 	FOnShellShoot OnShellShoot;

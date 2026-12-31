@@ -14,6 +14,7 @@ class TANK_API UHealthComponent : public UActorComponent
 public:
 	UHealthComponent();
 
+	void SetMaxHealth(float max) { MaxHealth = max; }
 	float GetMaxHealth() { return MaxHealth; }
 
 	UPROPERTY(BlueprintAssignable, Category = "Health")

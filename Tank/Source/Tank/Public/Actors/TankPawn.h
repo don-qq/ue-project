@@ -1,20 +1,30 @@
 #pragma once
 #include "CoreMinimal.h"
-#include "GameFramework/Pawn.h"
+#include "Actors/PawnBase.h"
 #include "TankPawn.generated.h"
 
+class UBoxComponent;
+class UBasicShapeComponent;
+class UTurretComponent;
+class UGunBarrelComponent;
+class UTankViewComponent;
+class UTankDamageComponent;
+class UTankRecoilComponent;
+class UParticleBaseComponent;
+
 UCLASS()
-class TANK_API ATankPawn : public APawn
+class TANK_API ATankPawn : public APawnBase
 {
 	GENERATED_BODY()
 
 public:
-	ATankPawn();
+	ATankPawn(const FObjectInitializer& objectInit);
 
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float deltaTime) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* input) override;
+	virtual void ShowMeshLineStroke(bool show) override;
 
 	void UpdateForwardInput(float input) { mForwardInput = input; }
 	void UpdateTurnInput(float input) { mTurnInput = input; }
@@ -29,31 +39,31 @@ protected:
 	void HandleRecoilFinish();
 
 	UPROPERTY(VisibleAnywhere, Category = "Components")
-	class UBoxComponent* BoxCollisionComp;
+	UBoxComponent* BoxCollisionComp;
 
 	UPROPERTY(VisibleAnywhere, Category = "Components")
-	class UBasicShapeComponent* ChassisMeshComp;
+	UBasicShapeComponent* ChassisMeshComp;
 
 	UPROPERTY(VisibleAnywhere, Category = "Components")
-	class UTurretComponent* TurretComp;
+	UTurretComponent* TurretComp;
 
 	UPROPERTY(VisibleAnywhere, Category = "Components")
-	class UGunBarrelComponent* GunBarrelComp;
+	UGunBarrelComponent* GunBarrelComp;
 
 	UPROPERTY(VisibleAnywhere, Category = "Components")
-	class UTankViewComponent* ViewComp;
+	UTankViewComponent* ViewComp;
 	
 	UPROPERTY(VisibleAnywhere, Category = "Components")
-	class UTankDamageComponent* DamageComp;
+	UTankDamageComponent* DamageComp;
 
 	UPROPERTY(VisibleAnywhere, Category = "Components")
-	class UTankRecoilComponent* RecoilComp;
+	UTankRecoilComponent* RecoilComp;
 
 	UPROPERTY(VisibleAnywhere, Category = "Components")
-	class UParticleBaseComponent* LeftTrailComp;
+	UParticleBaseComponent* LeftTrailComp;
 
 	UPROPERTY(VisibleAnywhere, Category = "Components")
-	class UParticleBaseComponent* RightTrailComp;
+	UParticleBaseComponent* RightTrailComp;
 
 	UPROPERTY(EditAnywhere, Category = "Speed")
 	float MoveSpeed = 400.0f;

@@ -84,3 +84,9 @@ void UTurretComponent::ResetMesh()
 	TurretMesh->SetRelativeScale3D(FVector(2.5f, 2.5f, 0.9f));
 	TurretMesh->SetRelativeRotation(FRotator(0.0f, 0.0f, 0.0f));
 }
+
+void UTurretComponent::ShowMeshLineStroke(bool show)
+{
+	TurretMesh->SetCustomDepthStencilValue(1);
+	TurretMesh->SetRenderCustomDepth(show);
+}

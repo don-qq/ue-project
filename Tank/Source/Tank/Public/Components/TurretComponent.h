@@ -14,6 +14,7 @@ public:
 	void RotationCompensation(float input);
 	void TurnTo(FRotator target, float deltaTime);
 	void OnRecoilRespond(const FRotator& direction, float recoil);
+	void ShowMeshLineStroke(bool show);
 
 	void SetMouseXInput(float input) { mMouseXInput = input; }
 

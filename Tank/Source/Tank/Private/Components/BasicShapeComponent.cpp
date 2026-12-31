@@ -37,3 +37,9 @@ void UBasicShapeComponent::SetCollisionEnable(bool enable)
 		BasicShapeMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	}
 }
+
+void UBasicShapeComponent::ShowLineStroke(bool show)
+{
+	BasicShapeMesh->SetCustomDepthStencilValue(1);
+	BasicShapeMesh->SetRenderCustomDepth(show);
+}

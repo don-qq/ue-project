@@ -4,6 +4,7 @@
 #include "HealthBarWidget.generated.h"
 
 class UProgressBar;
+class UTextBlock;
 
 UCLASS()
 class TANK_API UHealthBarWidget : public UUserWidget
@@ -12,8 +13,12 @@ class TANK_API UHealthBarWidget : public UUserWidget
 
 public:
 	void SetProgressBarPercent(float percent);
+	void SetTextBlockName(const TCHAR* name);
 
 protected:
 	UPROPERTY(meta=(BindWidget))
-	UProgressBar* HealthBar;
+	UProgressBar* ProgressBar_HealthBar;
+
+	UPROPERTY(meta=(BindWidget))
+	UTextBlock* TextBlock_Name;
 };

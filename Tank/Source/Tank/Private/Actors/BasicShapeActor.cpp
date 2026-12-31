@@ -19,6 +19,7 @@ void ABasicShapeActor::BeginPlay()
 
 	HealthBarComp->SetMaxHealth(ActorHealth->GetMaxHealth(), true);
 	HealthBarComp->SetIsVisible(false);
+	HealthBarComp->ShowActorName(*GetName());
 }
 
 void ABasicShapeActor::OnActorHealthChanged(float newHealth, float deltaHealth)
@@ -29,4 +30,5 @@ void ABasicShapeActor::OnActorHealthChanged(float newHealth, float deltaHealth)
 void ABasicShapeActor::ShowHealthBar(bool show)
 {
 	HealthBarComp->SetIsVisible(show);
+	BasicShapeMesh->ShowLineStroke(show);
 }

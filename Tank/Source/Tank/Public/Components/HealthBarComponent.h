@@ -12,6 +12,7 @@ class TANK_API UHealthBarComponent : public USceneComponent
 
 public:
 	UHealthBarComponent();
+	void ShowActorName(const TCHAR* name);
 
 	void SetMaxHealth(float max, bool resetCurHealth = false) { mMaxHealth = max; UpdateHealthBar(resetCurHealth); }
 	void SetCurHealth(float cur) { mCurHealth = cur; UpdateHealthBar(); }

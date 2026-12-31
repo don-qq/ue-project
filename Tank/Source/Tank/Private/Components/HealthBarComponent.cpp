@@ -38,3 +38,8 @@ void UHealthBarComponent::UpdateHealthBar(bool resetCurHealth)
 
 	HealthBarWidgetComp->SetVisibility(mIsVisible);
 }
+
+void UHealthBarComponent::ShowActorName(const TCHAR* name)
+{
+	HealthBarWidget->SetTextBlockName(name);
+}

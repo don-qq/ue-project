@@ -12,6 +12,7 @@ class TANK_API UBasicShapeComponent : public USceneComponent
 public:
 	UBasicShapeComponent();
 	void RefreshMesh();
+	void ShowLineStroke(bool show);
 	
 	void SetMeshType(EMeshType type) { MeshType = type; }
 	void SetMatType(EMatType type) { MatType = type; }
